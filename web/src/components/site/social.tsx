@@ -119,15 +119,17 @@ export async function ShareLinks({
                     })}
                 className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 text-sm font-semibold hover:border-brand-black"
               >
-                <span aria-hidden="true" className="inline-flex w-5 justify-center">
-                  {id === 'whatsapp' ? (
-                    <MessageCircle className="size-4" />
-                  ) : email ? (
-                    <Mail className="size-4" />
-                  ) : (
-                    MARKS[id]
-                  )}
-                </span>
+                {(id === 'whatsapp' || email || MARKS[id]) && (
+                  <span aria-hidden="true" className="inline-flex w-5 justify-center">
+                    {id === 'whatsapp' ? (
+                      <MessageCircle className="size-4" />
+                    ) : email ? (
+                      <Mail className="size-4" />
+                    ) : (
+                      MARKS[id]
+                    )}
+                  </span>
+                )}
                 {email ? t('share.email') : name}
               </a>
             </li>

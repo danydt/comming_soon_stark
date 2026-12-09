@@ -9,6 +9,47 @@ const dirname = path.dirname(__filename)
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts')
 
+const dev = process.env.NODE_ENV !== 'production'
+
+/**
+ * Politique de sécurité du contenu (CSP) du site public, sans nonce : un nonce rendrait toutes
+ * les pages dynamiques (plus de rendu statique ni de cache CDN), d'où 'unsafe-inline' pour les
+ * scripts d'hydratation de Next. Les autres directives restent strictes : aucune origine tierce
+ * pour les scripts, images de Supabase uniquement, carte OpenStreetMap seule iframe autorisée.
+ */
+const siteCsp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ''} https://va.vercel-scripts.com`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https://*.supabase.co",
+  "font-src 'self'",
+  `connect-src 'self' https://vitals.vercel-insights.com${dev ? ' ws:' : ''}`,
+  'frame-src https://www.openstreetmap.org',
+  "frame-ancestors 'none'",
+  "form-action 'self'",
+  "base-uri 'self'",
+  "object-src 'none'",
+  ...(dev ? [] : ['upgrade-insecure-requests']),
+].join('; ')
+
+/** Administration Payload : interface riche (éditeur, aperçus) → CSP allégée, mais jamais encadrable. */
+const adminCsp = [
+  "frame-ancestors 'self'",
+  "form-action 'self'",
+  "base-uri 'self'",
+  "object-src 'none'",
+].join('; ')
+
+const securityHeaders = [
+  { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains' },
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  {
+    key: 'Permissions-Policy',
+    value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+  },
+]
+
 const nextConfig: NextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
@@ -34,7 +75,18 @@ const nextConfig: NextConfig = {
     return [
       // L'administration ne doit jamais être indexée (robots.txt ne suffit pas : une page
       // interdite au robot peut quand même apparaître dans les résultats si elle est liée).
-      { source: '/admin/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+      { source: '/:path*', headers: securityHeaders },
+      {
+        source: '/((?!admin|api).*)',
+        headers: [{ key: 'Content-Security-Policy', value: siteCsp }],
+      },
+      {
+        source: '/admin/:path*',
+        headers: [
+          { key: 'Content-Security-Policy', value: adminCsp },
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+        ],
+      },
     ]
   },
   turbopack: {
