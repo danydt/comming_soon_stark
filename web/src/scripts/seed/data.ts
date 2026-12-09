@@ -1271,18 +1271,26 @@ export const PAGES: SeedDoc[] = [
         },
         {
           blockType: 'content',
-          heading: t('Cookies', 'Cookies'),
+          heading: t('Cookies et mesure d’audience', 'Cookies and analytics'),
           content: richT(
             [
               [
                 'p',
                 'Un seul cookie technique, NEXT_LOCALE, mémorise la langue choisie (français ou anglais). Aucun cookie de mesure d’audience ni de publicité.',
               ],
+              [
+                'p',
+                'Pour savoir quelles pages sont consultées et vérifier la rapidité du site, nous utilisons Vercel Web Analytics et Speed Insights. Ces outils ne déposent aucun cookie, ne suivent pas votre navigation d’un site à l’autre et ne nous transmettent que des statistiques anonymes (pages vues, pays, type d’appareil, temps de chargement).',
+              ],
             ],
             [
               [
                 'p',
                 'A single technical cookie, NEXT_LOCALE, remembers your language (French or English). No analytics or advertising cookies.',
+              ],
+              [
+                'p',
+                'To see which pages are visited and check how fast the site loads, we use Vercel Web Analytics and Speed Insights. These tools set no cookies, do not track you across websites and only give us anonymous statistics (pages viewed, country, device type, loading times).',
               ],
             ],
           ),

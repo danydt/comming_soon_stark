@@ -1,3 +1,5 @@
+import { Analytics } from '@vercel/analytics/next'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 import type { Metadata, Viewport } from 'next'
 import { notFound } from 'next/navigation'
 import { hasLocale } from 'next-intl'
@@ -53,6 +55,14 @@ export default async function LocaleLayout({ children, params }: Props) {
         {/* Pas de NextIntlClientProvider : aucun composant client ne traduit (libellés passés en
             props), ce qui évite d'envoyer intl-messageformat au navigateur (~10 Ko gzip). */}
         {children}
+        {/* Mesure d'audience et de performance Vercel : sans cookie ni donnée personnelle,
+            uniquement sur Vercel (pas en local ni dans les mesures Lighthouse). */}
+        {process.env.VERCEL === '1' && (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        )}
       </body>
     </html>
   )

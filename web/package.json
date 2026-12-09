@@ -39,6 +39,8 @@
     "@payloadcms/translations": "3.93.0",
     "@payloadcms/ui": "3.93.0",
     "@radix-ui/react-slot": "^1.5.0",
+    "@vercel/analytics": "2.0.1",
+    "@vercel/speed-insights": "2.1.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cross-env": "^7.0.3",
