@@ -50,7 +50,7 @@ export default async function PostsPage({ params, searchParams }: Props) {
   return (
     <SiteShell locale={locale} alternates={alternates} currentPath={alternates[locale]}>
       <PageHeader title={t('title')} intro={t('intro')} />
-      <Container className="py-12 sm:py-16">
+      <Container className="py-16 sm:py-24">
         {docs.length ? (
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {docs.map((p) => (

@@ -39,7 +39,7 @@ export function Section({
   return (
     <section
       className={cn(
-        'py-14 sm:py-20',
+        'py-16 sm:py-24',
         tone === 'warm' && 'bg-surface-warm',
         tone === 'dark' && 'bg-brand-black text-white',
         className,
@@ -58,6 +58,7 @@ export function SectionHeading({
   intro,
   as: Tag = 'h2',
   dark = false,
+  center = false,
   className,
   id,
 }: {
@@ -66,38 +67,26 @@ export function SectionHeading({
   intro?: string | null
   as?: 'h1' | 'h2'
   dark?: boolean
+  center?: boolean
   className?: string
   id?: string
 }) {
   if (!eyebrow && !title && !intro) return null
   return (
-    <div className={cn('mb-8 max-w-3xl sm:mb-10', className)}>
+    <div
+      className={cn('reveal mb-10 max-w-3xl sm:mb-14', center && 'mx-auto text-center', className)}
+    >
       {eyebrow && (
         <p className={cn('eyebrow mb-3 text-[0.8125rem] sm:text-sm', dark && 'text-[#c4c4c4]')}>
           {eyebrow}
         </p>
       )}
       {title && (
-        <Tag
-          id={id}
-          className={cn(
-            Tag === 'h1' ? 'text-[clamp(1.875rem,6vw,3rem)]' : 'text-[clamp(1.5rem,4.4vw,2.25rem)]',
-            'tracking-[-0.01em]',
-          )}
-        >
+        <Tag id={id} className={cn(Tag === 'h1' ? 'display' : 'headline')}>
           {title}
         </Tag>
       )}
-      {intro && (
-        <p
-          className={cn(
-            'mt-4 text-[1.0625rem] text-pretty',
-            dark ? 'text-[#e6e6e6]' : 'text-[#333]',
-          )}
-        >
-          {intro}
-        </p>
-      )}
+      {intro && <p className={cn('lede mt-5', dark ? 'text-[#e6e6e6]' : 'text-[#333]')}>{intro}</p>}
     </div>
   )
 }

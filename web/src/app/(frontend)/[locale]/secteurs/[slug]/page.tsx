@@ -6,14 +6,8 @@ import { getTranslations } from 'next-intl/server'
 
 import { FiguresGrid, ProjectCard, TeamGrid } from '@/components/site/cards'
 import { Breadcrumb } from '@/components/site/nav'
-import {
-  ButtonLinks,
-  Container,
-  MediaImage,
-  Section,
-  SectionHeading,
-  SectorIcon,
-} from '@/components/site/primitives'
+import { PageHeader } from '@/components/site/PageHeader'
+import { ButtonLinks, Section, SectionHeading, SectorIcon } from '@/components/site/primitives'
 import { RichText } from '@/components/site/RichText'
 import { SiteShell } from '@/components/site/SiteShell'
 import { getPathname } from '@/i18n/navigation'
@@ -67,47 +61,29 @@ export default async function SectorPage({ params }: Props) {
     locale,
     href: { pathname: '/realisations', query: { sector: sector.slug } },
   })
-  const hasCover = Boolean(sector.coverImage && typeof sector.coverImage === 'object')
 
   return (
     <SiteShell locale={locale} alternates={alternates} currentPath={alternates[locale]}>
-      <div className="bg-surface-warm">
-        <Breadcrumb
-          label={tc('breadcrumb')}
-          items={[
-            { href: getPathname({ locale, href: '/' }), label: tc('home') },
-            { href: getPathname({ locale, href: '/secteurs' }), label: t('title') },
-            { label: sector.title },
-          ]}
-        />
-        <Container
-          className={
-            hasCover ? 'grid items-center gap-10 pt-4 pb-12 lg:grid-cols-2 lg:pb-16' : 'pt-4 pb-12'
-          }
-        >
-          <div className="max-w-2xl">
-            <span className="mb-5 flex size-14 items-center justify-center rounded-full bg-surface text-brand-red">
-              <SectorIcon name={sector.icon} className="size-7" />
-            </span>
-            <h1 className="text-[clamp(2rem,7vw,3.25rem)] tracking-[-0.015em]">{sector.title}</h1>
-            <p className="mt-5 text-[1.0625rem] text-pretty text-[#333] sm:text-lg">
-              {sector.tagline}
-            </p>
-          </div>
-          {hasCover && (
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-card)] bg-line">
-              <MediaImage
-                media={sector.coverImage}
-                size="hero"
-                fill
-                priority
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-          )}
-        </Container>
-      </div>
+      <PageHeader
+        title={sector.title}
+        intro={sector.tagline}
+        image={sector.coverImage}
+        before={
+          <Breadcrumb
+            label={tc('breadcrumb')}
+            items={[
+              { href: getPathname({ locale, href: '/' }), label: tc('home') },
+              { href: getPathname({ locale, href: '/secteurs' }), label: t('title') },
+              { label: sector.title },
+            ]}
+          />
+        }
+        aside={
+          <span className="mb-5 flex size-14 items-center justify-center rounded-full bg-[#fbeaea] text-brand-red">
+            <SectorIcon name={sector.icon} className="size-7" />
+          </span>
+        }
+      />
 
       {(sector.description || sector.keyPoints?.length) && (
         <Section>

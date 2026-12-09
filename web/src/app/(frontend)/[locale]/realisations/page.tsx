@@ -64,7 +64,7 @@ export default async function ProjectsPage({ params, searchParams }: Props) {
   return (
     <SiteShell locale={locale} alternates={alternates} currentPath={alternates[locale]}>
       <PageHeader title={t('title')} intro={t('intro')} />
-      <Container className="py-12 sm:py-16">
+      <Container className="py-16 sm:py-24">
         {all.length > 0 && (
           <div role="group" aria-label={tc('filters')} className="mb-10 space-y-6">
             {usedSectors.length > 1 && (

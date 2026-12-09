@@ -4,13 +4,8 @@ import { getTranslations } from 'next-intl/server'
 
 import { formatAmount, provinceName, TeamGrid } from '@/components/site/cards'
 import { Breadcrumb } from '@/components/site/nav'
-import {
-  ButtonLinks,
-  Container,
-  MediaImage,
-  Section,
-  SectionHeading,
-} from '@/components/site/primitives'
+import { PageHeader } from '@/components/site/PageHeader'
+import { ButtonLinks, MediaImage, Section, SectionHeading } from '@/components/site/primitives'
 import { RichText } from '@/components/site/RichText'
 import { SiteShell } from '@/components/site/SiteShell'
 import { ShareLinks } from '@/components/site/social'
@@ -83,7 +78,6 @@ export default async function ProjectPage({ params }: Props) {
     project.amount?.display && project.amount.value != null
       ? formatAmount(locale, project.amount.value, project.amount.currency ?? 'USD')
       : null
-  const hasCover = Boolean(project.coverImage && typeof project.coverImage === 'object')
 
   type Fact = { label: string; value: string }
   const facts = (
@@ -107,47 +101,34 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <SiteShell locale={locale} alternates={alternates} currentPath={alternates[locale]}>
-      <div className="bg-surface-warm">
-        <Breadcrumb
-          label={tc('breadcrumb')}
-          items={[
-            { href: getPathname({ locale, href: '/' }), label: tc('home') },
-            { href: getPathname({ locale, href: '/realisations' }), label: t('title') },
-            { label: project.title },
-          ]}
-        />
-        <Container className="pt-4 pb-12">
-          <div className="max-w-3xl">
-            {sector && (
-              <p className="eyebrow mb-3 text-[0.8125rem] sm:text-sm">
-                <a href={hrefFor(locale, 'sectors', sector.slug)} className="hover:underline">
-                  {sector.title}
-                </a>
-              </p>
-            )}
-            <h1 className="text-[clamp(1.875rem,6vw,3rem)] tracking-[-0.01em]">{project.title}</h1>
-            <p className="mt-5 text-[1.0625rem] text-pretty text-[#333] sm:text-lg">
-              {project.summary}
+      <PageHeader
+        title={project.title}
+        intro={project.summary}
+        image={project.coverImage}
+        before={
+          <Breadcrumb
+            label={tc('breadcrumb')}
+            items={[
+              { href: getPathname({ locale, href: '/' }), label: tc('home') },
+              { href: getPathname({ locale, href: '/realisations' }), label: t('title') },
+              { label: project.title },
+            ]}
+          />
+        }
+        aside={
+          sector && (
+            <p className="eyebrow mb-4 text-[0.8125rem] sm:text-sm">
+              <a href={hrefFor(locale, 'sectors', sector.slug)} className="hover:underline">
+                {sector.title}
+              </a>
             </p>
-          </div>
-        </Container>
-      </div>
+          )
+        }
+      />
 
       <Section>
         <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr]">
           <div className="space-y-10">
-            {hasCover && (
-              <div className="relative aspect-[16/10] overflow-hidden rounded-[var(--radius-card)] bg-surface-warm">
-                <MediaImage
-                  media={project.coverImage}
-                  size="hero"
-                  fill
-                  priority
-                  sizes="(min-width: 1024px) 60vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
-            )}
             <RichText data={project.description} />
           </div>
           <aside className="self-start rounded-[var(--radius-card)] border border-line p-6">

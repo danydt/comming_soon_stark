@@ -70,7 +70,7 @@ export default async function ProductsPage({ params, searchParams }: Props) {
       <PageHeader title={t('title')} intro={t('intro')}>
         <ButtonLinks className="mt-8" links={[contact]} />
       </PageHeader>
-      <Container className="py-12 sm:py-16">
+      <Container className="py-16 sm:py-24">
         {(categories.length > 1 || brands.length > 1) && (
           <div role="group" aria-label={tc('filters')} className="mb-10 space-y-6">
             {categories.length > 1 && (

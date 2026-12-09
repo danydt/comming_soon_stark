@@ -37,24 +37,60 @@ const stretched = "after:absolute after:inset-0 after:content-['']"
 
 /* ----------------------------------------------------------------- Secteur */
 
-export function SectorCard({ sector, locale }: { sector: Sector; locale: Locale }) {
+export function SectorCard({
+  sector,
+  locale,
+  wide = false,
+}: {
+  sector: Sector
+  locale: Locale
+  wide?: boolean
+}) {
+  const hasImage = Boolean(sector.coverImage && typeof sector.coverImage === 'object')
+  // Grande carte : photo (ou fond sombre et pictogramme en filigrane), texte blanc en bas.
   return (
-    <article className={cn(cardBase, 'p-6')}>
-      <span className="mb-5 inline-flex size-12 items-center justify-center rounded-full bg-surface-warm text-brand-red">
+    <article
+      className={cn(
+        'group relative isolate flex h-full min-h-80 flex-col justify-end overflow-hidden rounded-[var(--radius-card)] bg-brand-black p-6 text-white sm:aspect-[4/5] sm:min-h-0 sm:p-7',
+        wide && 'lg:aspect-auto',
+      )}
+    >
+      {hasImage ? (
+        <MediaImage
+          media={sector.coverImage}
+          size="card"
+          fill
+          sizes={
+            wide
+              ? '(min-width: 1024px) 66vw, (min-width: 640px) 50vw, 100vw'
+              : '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw'
+          }
+          className="-z-20 object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+      ) : (
+        <SectorIcon
+          name={sector.icon}
+          className="absolute -top-6 -right-6 -z-20 size-56 text-white/[0.07] transition-transform duration-500 group-hover:scale-105"
+        />
+      )}
+      <div aria-hidden="true" className="photo-scrim absolute inset-0 -z-10" />
+      <span className="mb-auto inline-flex size-12 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/25">
         <SectorIcon name={sector.icon} className="size-6" />
       </span>
-      <h3 className="text-xl">
+      <h3 className="mt-10 text-2xl">
         <NextLink
           href={hrefFor(locale, 'sectors', sector.slug)}
-          className={cn(stretched, 'rounded-sm group-hover:text-brand-red')}
+          className={cn(stretched, 'rounded-sm')}
         >
           {sector.title}
         </NextLink>
       </h3>
-      <p className="mt-3 text-[0.9375rem] text-text-muted">{sector.tagline}</p>
+      <p className={cn('mt-3 text-[0.9375rem] text-[#e6e6e6]', wide && 'lg:max-w-md')}>
+        {sector.tagline}
+      </p>
       <ArrowRight
         aria-hidden="true"
-        className="mt-auto size-5 translate-y-4 text-brand-red transition-transform group-hover:translate-x-1"
+        className="mt-5 size-5 text-white transition-transform group-hover:translate-x-1"
       />
     </article>
   )
@@ -69,13 +105,13 @@ export async function ProjectCard({ project, locale }: { project: Project; local
   return (
     <article className={cardBase}>
       {project.coverImage && typeof project.coverImage === 'object' && (
-        <div className="relative aspect-[16/10] bg-surface-warm">
+        <div className="relative aspect-[16/10] overflow-hidden bg-surface-warm">
           <MediaImage
             media={project.coverImage}
             size="card"
             fill
             sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-            className="object-cover"
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
         </div>
       )}
@@ -126,13 +162,13 @@ export async function PostCard({ post, locale }: { post: Post; locale: Locale })
   return (
     <article className={cardBase}>
       {post.coverImage && typeof post.coverImage === 'object' && (
-        <div className="relative aspect-[16/10] bg-surface-warm">
+        <div className="relative aspect-[16/10] overflow-hidden bg-surface-warm">
           <MediaImage
             media={post.coverImage}
             size="card"
             fill
             sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-            className="object-cover"
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
         </div>
       )}
@@ -322,19 +358,29 @@ export function FiguresGrid({
 }) {
   if (!items.length) return null
   return (
-    <dl className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
+    <dl
+      className={cn(
+        'grid grid-cols-2 gap-x-6 gap-y-10 lg:gap-x-10',
+        // Une seule ligne sur grand écran quand il y a 3 ou 5 chiffres (pas de chiffre isolé).
+        items.length === 3
+          ? 'lg:grid-cols-3'
+          : items.length === 5
+            ? 'lg:grid-cols-5'
+            : 'lg:grid-cols-4',
+      )}
+    >
       {items.map((f, i) => (
-        <div key={f.id ?? i} className="flex flex-col border-l-2 border-brand-red pl-4">
+        <div key={f.id ?? i} className="reveal flex flex-col border-t-2 border-brand-red pt-5">
           {/* Le libellé (dt) précède la valeur dans le code, mais la valeur s'affiche en premier. */}
           <dt
             className={cn(
-              'order-2 mt-1 text-[0.9375rem]',
+              'order-2 mt-3 text-[0.9375rem] sm:text-base',
               dark ? 'text-[#e6e6e6]' : 'text-text-muted',
             )}
           >
             {f.label}
           </dt>
-          <dd className="order-1 font-heading text-[clamp(1.75rem,5vw,2.5rem)] leading-none font-extrabold">
+          <dd className="order-1 font-heading text-[clamp(2.25rem,6vw,4rem)] leading-none font-extrabold tracking-[-0.02em]">
             {f.value}
           </dd>
         </div>
@@ -357,39 +403,46 @@ export async function FeaturedProject({
   const t = await getTranslations({ locale, namespace: 'projects' })
   const count = project.beneficiaries?.count
   const funders = (project.funders ?? []).filter((f): f is Partner => typeof f === 'object')
+  const hasImage = Boolean(project.coverImage && typeof project.coverImage === 'object')
+  // Mise en récit : photo pleine largeur, carte blanche qui la recouvre en partie.
   return (
-    <section className="bg-brand-black py-14 text-white sm:py-20">
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-        {project.coverImage && typeof project.coverImage === 'object' && (
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-card)] bg-white/10">
-            <MediaImage
-              media={project.coverImage}
-              size="hero"
-              fill
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-        )}
-        <div>
-          <p className="eyebrow mb-3 text-[0.8125rem] text-[#c4c4c4]">{eyebrow || t('featured')}</p>
-          <h2 className="text-[clamp(1.75rem,5vw,2.75rem)]">{project.title}</h2>
-          <p className="mt-5 text-[1.0625rem] text-[#e6e6e6]">{project.summary}</p>
+    <section className="relative isolate overflow-hidden bg-brand-black lg:py-28">
+      {hasImage && (
+        <div className="relative h-[52svh] lg:absolute lg:inset-0 lg:-z-10 lg:h-auto">
+          <MediaImage
+            media={project.coverImage}
+            size="hero"
+            fill
+            sizes="100vw"
+            className="object-cover"
+          />
+        </div>
+      )}
+      <div className="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6 lg:px-8 lg:pb-0">
+        <div
+          className={cn(
+            'reveal relative max-w-xl rounded-[var(--radius-card)] bg-surface p-6 shadow-[0_20px_60px_rgba(12,12,12,0.25)] sm:p-10',
+            hasImage ? '-mt-24 lg:mt-0' : 'mt-16',
+          )}
+        >
+          <p className="eyebrow mb-4 text-[0.8125rem]">{eyebrow || t('featured')}</p>
+          <h2 className="headline text-[clamp(1.75rem,4vw,2.75rem)]">{project.title}</h2>
+          <p className="mt-5 text-[1.0625rem] text-[#333]">{project.summary}</p>
           <dl className="mt-8 grid gap-5 sm:grid-cols-2">
             {typeof count === 'number' && (
-              <div className="border-l-2 border-brand-red pl-4">
+              <div className="border-t-2 border-brand-red pt-3">
                 <dt className="sr-only">{t('cases', { count })}</dt>
-                <dd className="font-heading text-3xl font-extrabold">{count}</dd>
-                <dd className="text-sm text-[#c4c4c4]">{t('casesLabel')}</dd>
+                <dd className="font-heading text-4xl font-extrabold">{count}</dd>
+                <dd className="text-sm text-text-muted">{t('casesLabel')}</dd>
               </div>
             )}
-            <div className="border-l-2 border-brand-red pl-4">
-              <dt className="text-sm text-[#c4c4c4]">{t('location')}</dt>
+            <div className="border-t-2 border-brand-red pt-3">
+              <dt className="text-sm text-text-muted">{t('location')}</dt>
               <dd className="font-semibold">{project.location}</dd>
             </div>
             {funders.length > 0 && (
-              <div className="border-l-2 border-brand-red pl-4 sm:col-span-2">
-                <dt className="text-sm text-[#c4c4c4]">{t('funders')}</dt>
+              <div className="border-t-2 border-brand-red pt-3 sm:col-span-2">
+                <dt className="text-sm text-text-muted">{t('funders')}</dt>
                 <dd className="font-semibold">{funders.map((f) => f.name).join(', ')}</dd>
               </div>
             )}
