@@ -1,4 +1,3 @@
-import dynamic from 'next/dynamic'
 import { getTranslations } from 'next-intl/server'
 
 import {
@@ -18,6 +17,7 @@ import {
   SectionHeading,
 } from '@/components/site/primitives'
 import { formContext } from '@/components/forms/context'
+import { ContactForm, DonationForm } from '@/components/forms/slots'
 import { ContactDetails } from '@/components/site/ContactDetails'
 import { DrcMap } from '@/components/site/DrcMap'
 import { RichText } from '@/components/site/RichText'
@@ -35,12 +35,6 @@ import {
 import { resolveLink, type ResolvedLink } from '@/lib/links'
 import { cn } from '@/lib/utils'
 import type { Page, Project, Sector } from '@/payload-types'
-
-// Formulaires chargés à part (zod, validation) : seulement sur les pages qui en contiennent un.
-const ContactForm = dynamic(() => import('@/components/forms/slots').then((m) => m.ContactFormSlot))
-const DonationForm = dynamic(() =>
-  import('@/components/forms/slots').then((m) => m.DonationFormSlot),
-)
 
 type Block = NonNullable<Page['layout']>[number]
 type Ctx = { locale: Locale; home?: string; first: boolean }

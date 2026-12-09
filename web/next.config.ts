@@ -51,6 +51,7 @@ const securityHeaders = [
 ]
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   images: {
     formats: ['image/avif', 'image/webp'],
     // Médias servis par Supabase Storage (bucket public) ou, en dev sans S3, par Payload.
@@ -94,4 +95,22 @@ const nextConfig: NextConfig = {
   },
 }
 
-export default withPayload(withNextIntl(nextConfig), { devBundleServerPackages: false })
+const config = withPayload(withNextIntl(nextConfig), { devBundleServerPackages: false })
+const withPayloadHeaders = config.headers
+
+/**
+ * Payload pose `Accept-CH`, `Vary` et `Critical-CH: Sec-CH-Prefers-Color-Scheme` sur toutes les
+ * adresses (thème clair/sombre de l'admin). `Critical-CH` fait **rejouer chaque requête** par
+ * Chrome (~0,7 s de LCP en plus) et `Vary` fragmente le cache CDN : limités à /admin (D42).
+ */
+export default {
+  ...config,
+  async headers() {
+    const rules = (await withPayloadHeaders?.()) ?? []
+    return rules.map((rule) =>
+      rule.source === '/:path*' && rule.headers.some((h) => h.key === 'Critical-CH')
+        ? { ...rule, source: '/admin/:path*' }
+        : rule,
+    )
+  },
+} satisfies NextConfig

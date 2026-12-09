@@ -36,6 +36,9 @@ test('en-têtes de sécurité sur le site, noindex sur l’administration', asyn
   expect(h['permissions-policy']).toContain('camera=()')
   expect(h['content-security-policy']).toContain("frame-ancestors 'none'")
   expect(h['content-security-policy']).toContain("object-src 'none'")
+  // Indices client de l'admin Payload : Critical-CH ferait rejouer chaque requête (D42).
+  expect(h['critical-ch']).toBeUndefined()
+  expect(h['x-powered-by']).toBeUndefined()
 
   const admin = await request.get('/admin', { maxRedirects: 0 })
   expect(admin.headers()['x-robots-tag']).toContain('noindex')

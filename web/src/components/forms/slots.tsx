@@ -1,18 +1,12 @@
-import type { ComponentProps } from 'react'
+'use client'
 
-import { ContactForm } from './ContactForm'
-import { DonationForm } from './DonationForm'
+import dynamic from 'next/dynamic'
 
 /**
- * Enveloppes serveur des formulaires, importées dynamiquement par RenderBlocks (`next/dynamic`).
- * Next ne découpe pas un composant client importé dynamiquement par un composant serveur, mais
- * il découpe les composants clients enfants d'un composant serveur importé dynamiquement : zod
- * et le code des formulaires ne partent ainsi que sur les pages qui ont un formulaire (D35).
+ * Formulaires chargés à la demande (D35). Toutes les pages de contenu partagent la même route
+ * (RenderBlocks) : importés directement, zod et les formulaires partiraient sur chacune. Un
+ * `next/dynamic` côté client les place dans un fichier à part, demandé seulement par les pages
+ * qui affichent un formulaire ; le rendu serveur (HTML complet) est conservé.
  */
-export function ContactFormSlot(props: ComponentProps<typeof ContactForm>) {
-  return <ContactForm {...props} />
-}
-
-export function DonationFormSlot(props: ComponentProps<typeof DonationForm>) {
-  return <DonationForm {...props} />
-}
+export const ContactForm = dynamic(() => import('./ContactForm').then((m) => m.ContactForm))
+export const DonationForm = dynamic(() => import('./DonationForm').then((m) => m.DonationForm))
