@@ -94,6 +94,10 @@ export function useRequestForm(
 
   return {
     onSubmit,
+    // Aussi passée à <form action> : avant l'hydratation (fichier du formulaire pas encore
+    // chargé), le navigateur envoie un POST vers l'action serveur, jamais un GET qui mettrait
+    // les données saisies dans l'adresse. Après hydratation, onSubmit l'intercepte.
+    action: formAction,
     pending,
     token,
     succeeded: view.status === 'success',

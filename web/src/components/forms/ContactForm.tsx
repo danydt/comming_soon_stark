@@ -67,6 +67,7 @@ export function ContactForm({
   return (
     <form
       ref={formRef}
+      action={form.action}
       onSubmit={form.onSubmit}
       noValidate
       aria-labelledby="contact-form-title"

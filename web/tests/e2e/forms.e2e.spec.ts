@@ -132,6 +132,7 @@ for (const locale of ['fr', 'en'] as const) {
     test('envoi invalide : erreurs par champ, focus sur le premier', async ({ page }) => {
       await withIp(page)
       await page.goto(DONATE[locale])
+      await waitForToken(page)
       await page.getByRole('button', { name: T[locale].donateSubmit }).click()
       await expect(formAlert(page)).toHaveText(T[locale].invalid)
       await expect(page.getByLabel(T[locale].name)).toBeFocused()
@@ -229,10 +230,27 @@ test('envoi trop rapide refusé (délai anti-spam)', async ({ page }) => {
   await expect(formAlert(page)).toHaveText(/Sent too quickly/)
 })
 
+// Envoi avant que le JavaScript du formulaire soit chargé : POST vers l'action serveur,
+// jamais un GET qui exposerait les données saisies dans l'adresse.
+test('sans JavaScript, le formulaire n’envoie rien dans l’adresse', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false })
+  const page = await context.newPage()
+  await page.goto(CONTACT.fr)
+  const form = page.locator('main form')
+  await expect(form).toHaveAttribute('method', /post/i)
+  await form.locator('input[name="name"]').fill('E2E Sans JS')
+  await form.locator('button[type="submit"]').click()
+  await page.waitForLoadState('load')
+  expect(page.url()).not.toContain('E2E')
+  expect(page.url()).not.toContain('name=')
+  await context.close()
+})
+
 test.describe('accessibilité des formulaires (axe)', () => {
   for (const url of [DONATE.fr, CONTACT.en]) {
     test(`${url}, erreurs affichées`, async ({ page }) => {
       await page.goto(url)
+      await waitForToken(page)
       await page.locator('form button[type="submit"]').click()
       await expect(formAlert(page)).not.toBeEmpty()
       const { violations } = await new AxeBuilder({ page })

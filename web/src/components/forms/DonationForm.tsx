@@ -54,6 +54,7 @@ export function DonationForm({
   return (
     <form
       ref={formRef}
+      action={form.action}
       onSubmit={form.onSubmit}
       noValidate
       aria-labelledby="donation-form-title"
