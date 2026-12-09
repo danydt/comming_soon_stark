@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev",
     "build": "cross-env NODE_OPTIONS=\"--no-deprecation --max-old-space-size=8000\" next build",
+    "vercel-build": "sh -c 'if [ \"$VERCEL_ENV\" = production ]; then pnpm migrate:prod || exit 1; fi; pnpm build'",
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
     "lint": "cross-env NODE_OPTIONS=--no-deprecation eslint .",
     "format": "prettier --write .",
@@ -26,7 +27,8 @@
     "check:supabase": "node --env-file-if-exists=.env --experimental-strip-types src/scripts/check-supabase.ts",
     "seed": "cross-env NODE_OPTIONS=--no-deprecation payload run src/scripts/seed/index.ts",
     "e2e:cleanup": "cross-env NODE_OPTIONS=--no-deprecation payload run src/scripts/cleanup-e2e.ts",
-    "db:push": "cross-env NODE_ENV=development PAYLOAD_DB_PUSH=true NODE_OPTIONS=--no-deprecation payload run src/scripts/db-push.ts"
+    "db:push": "cross-env NODE_ENV=development PAYLOAD_DB_PUSH=true NODE_OPTIONS=--no-deprecation payload run src/scripts/db-push.ts",
+    "db:reset": "cross-env NODE_OPTIONS=--no-deprecation PAYLOAD_MIGRATING=1 payload run src/scripts/db-reset.ts"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.93.0",
