@@ -12,7 +12,8 @@
     "zip:cs": "node coming-soon/zip.mjs",
     "map": "node map/build-map.mjs",
     "captures:3": "node captures/phase-3.mjs",
-    "captures:4": "node captures/phase-4.mjs"
+    "captures:4": "node captures/phase-4.mjs",
+    "captures:5": "node captures/phase-5.mjs"
   },
   "devDependencies": {
     "@fontsource/inter": "^5.3.0",

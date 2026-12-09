@@ -1,0 +1,43 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "NGO",
+    "@id": "http://localhost:3000/#organization",
+    "name": "Fondation Stark Hold Solutions",
+    "alternateName": "FSHS",
+    "slogan": "Aller plus loin ensemble",
+    "url": "http://localhost:3000/fr",
+    "logo": "http://localhost:3000/apple-icon.png",
+    "image": "http://localhost:3000/brand/og-default.png",
+    "telephone": "+243 904 947 476",
+    "email": "contact@fondationstarkhold.org",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "N° 70, Av. de la Gombe, Q. Batetela, Commune de la Gombe, Kinshasa, RD Congo",
+      "addressCountry": "CD"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Accueil",
+        "item": "http://localhost:3000/fr"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Nos réalisations",
+        "item": "http://localhost:3000/fr/realisations"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Réparation des fistules et suivi post-opératoire — HGR Muya"
+      }
+    ]
+  }
+]

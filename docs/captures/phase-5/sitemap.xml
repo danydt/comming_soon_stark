@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url>
+<loc>http://localhost:3000/fr</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="http://localhost:3000/fr" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en" />
+<xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/fr" />
+<priority>1</priority>
+</url>
+<url>
+<loc>http://localhost:3000/en</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="http://localhost:3000/fr" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en" />
+<xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/fr" />
+<priority>1</priority>
+</url>
+<url>
+<loc>http://localhost:3000/fr/secteurs</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="http://localhost:3000/fr/secteurs" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/sectors" />
+<xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/fr/secteurs" />
+<priority>0.8</priority>
+</url>
+<url>
+<loc>http://localhost:3000/en/sectors</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="http://localhost:3000/fr/secteurs" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/sectors" />
+<xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/fr/secteurs" />
+<priority>0.8</priority>
+</url>
+<url>
+<loc>http://localhost:3000/fr/realisations</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="http://localhost:3000/fr/realisations" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/projects" />
+<xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/fr/realisations" />
+<priority>0.8</priority>
+</url>
+<url>
+<loc>http://localhost:3000/en/projects</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="http://localhost:3000/fr/realisations" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/projects" />
+<xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/fr/realisations" />
+<priority>0.8</priority>
+</url>
+<url>
+<loc>http://localhost:3000/fr/produits</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="http://localhost:3000/fr/produits" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/products" />
+<xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/fr/produits" />
+<priority>0.8</priority>
+</url>
+<url>
+<loc>http://localhost:3000/en/products</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="http://localhost:3000/fr/produits" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/products" />
+<xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/fr/produits" />
+<priority>0.8</priority>
+</url>
+<url>
+<loc>http://localhost:3000/fr/actualites</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="http://localhost:3000/fr/actualites" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/news" />
+<xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/fr/actualites" />
+<priority>0.8</priority>
+</url>
+<url>
+<loc>http://localhost:3000/en/news</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="http://localhost:3000/fr/actualites" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/news" />
+<xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/fr/actualites" />
+<priority>0.8</priority>
+</url>
+<url>
+<loc>http://localhost:3000/fr/nous-soutenir</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="http://localhost:3000/fr/nous-soutenir" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/support-us" />
+<xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/fr/nous-soutenir" />
+<lastmod>2026-11-21T01:56:39.842Z</lastmod>
+<priority>0.6</priority>
+</url>
+<url>
+<loc>http://localhost:3000/en/support-us</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="http://localhost:3000/fr/nous-soutenir" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/support-us" />
+<xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/fr/nous-soutenir" />
+<lastmod>2026-11-21T01:56:39.842Z</lastmod>
+<priority>0.6</priority>
+</url>
+<url>
+<loc>http://localhost:3000/fr/confidentialite</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="http://localhost:3000/fr/confidentialite" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/privacy" />
+<xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/fr/confidentialite" />
+<lastmod>2026-11-21T01:58:43.879Z</lastmod>
+<priority>0.6</priority>
+</url>
+<url>
+<loc>http://localhost:3000/en/privacy</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="http://localhost:3000/fr/confidentialite" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/privacy" />
+<xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/fr/confidentialite" />
+<lastmod>2026-11-21T01:58:43.879Z</lastmod>
+<priority>0.6</priority>
+</url>
+<url>
+<loc>http://localhost:3000/fr/mentions-legales</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="http://localhost:3000/fr/mentions-legales" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/legal-notice" />
+<xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/fr/mentions-legales" />
+<lastmod>2026-11-21T01:58:23.175Z</lastmod>
+<priority>0.6</priority>
+</url>
+<url>
+<loc>http://localhost:3000/en/legal-notice</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="http://localhost:3000/fr/mentions-legales" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/legal-notice" />
+<xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/fr/mentions-legales" />
+<lastmod>2026-11-21T01:58:23.175Z</lastmod>
+<priority>0.6</priority>
+</url>
+<url>
+<loc>http://localhost:3000/fr/a-propos</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="http://localhost:3000/fr/a-propos" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/about" />
+<xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/fr/a-propos" />
+<lastmod>2026-11-21T01:57:09.033Z</lastmod>
+<priority>0.6</priority>
+</url>
+<url>
+<loc>http://localhost:3000/en/about</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="http://localhost:3000/fr/a-propos" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/about" />
+<xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/fr/a-propos" />
+<lastmod>2026-11-21T01:57:09.033Z</lastmod>
+<priority>0.6</priority>
+</url>
+<url>
+<loc>http://localhost:3000/fr/contact</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="http://localhost:3000/fr/contact" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/contact" />
+<xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/fr/contact" />
+<lastmod>2026-11-21T01:56:18.365Z</lastmod>
+<priority>0.6</priority>
+</url>
+<url>
+<loc>http://localhost:3000/en/contact</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="http://localhost:3000/fr/contact" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/contact" />
+<xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/fr/contact" />
+<lastmod>2026-11-21T01:56:18.365Z</lastmod>
+<priority>0.6</priority>
+</url>
+<url>
+<loc>http://localhost:3000/fr/secteurs/sante</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="http://localhost:3000/fr/secteurs/sante" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/sectors/health" />
+<xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/fr/secteurs/sante" />
+<lastmod>2026-11-21T01:52:26.252Z</lastmod>
+<priority>0.8</priority>
+</url>
+<url>
+<loc>http://localhost:3000/en/sectors/health</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="http://localhost:3000/fr/secteurs/sante" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/sectors/health" />
+<xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/fr/secteurs/sante" />
+<lastmod>2026-11-21T01:52:26.252Z</lastmod>
+<priority>0.8</priority>
+</url>
+<url>
+<loc>http://localhost:3000/fr/secteurs/agriculture</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="http://localhost:3000/fr/secteurs/agriculture" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/sectors/agriculture" />
+<xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/fr/secteurs/agriculture" />
+<lastmod>2026-11-21T01:52:42.442Z</lastmod>
+<priority>0.8</priority>
+</url>
+<url>
+<loc>http://localhost:3000/en/sectors/agriculture</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="http://localhost:3000/fr/secteurs/agriculture" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/sectors/agriculture" />
+<xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/fr/secteurs/agriculture" />
+<lastmod>2026-11-21T01:52:42.442Z</lastmod>
+<priority>0.8</priority>
+</url>
+<url>
+<loc>http://localhost:3000/fr/secteurs/elevage</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="http://localhost:3000/fr/secteurs/elevage" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/sectors/livestock" />
+<xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/fr/secteurs/elevage" />
+<lastmod>2026-11-21T01:52:56.240Z</lastmod>
+<priority>0.8</priority>
+</url>
+<url>
+<loc>http://localhost:3000/en/sectors/livestock</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="http://localhost:3000/fr/secteurs/elevage" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/sectors/livestock" />
+<xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/fr/secteurs/elevage" />
+<lastmod>2026-11-21T01:52:56.240Z</lastmod>
+<priority>0.8</priority>
+</url>
+<url>
+<loc>http://localhost:3000/fr/secteurs/peche-et-pisciculture</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="http://localhost:3000/fr/secteurs/peche-et-pisciculture" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/sectors/fishing-and-fish-farming" />
+<xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/fr/secteurs/peche-et-pisciculture" />
+<lastmod>2026-11-21T01:53:09.887Z</lastmod>
+<priority>0.8</priority>
+</url>
+<url>
+<loc>http://localhost:3000/en/sectors/fishing-and-fish-farming</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="http://localhost:3000/fr/secteurs/peche-et-pisciculture" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/sectors/fishing-and-fish-farming" />
+<xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/fr/secteurs/peche-et-pisciculture" />
+<lastmod>2026-11-21T01:53:09.887Z</lastmod>
+<priority>0.8</priority>
+</url>
+<url>
+<loc>http://localhost:3000/fr/secteurs/intrants-piscicoles</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="http://localhost:3000/fr/secteurs/intrants-piscicoles" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/sectors/fish-farming-inputs" />
+<xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/fr/secteurs/intrants-piscicoles" />
+<lastmod>2026-11-21T01:53:23.567Z</lastmod>
+<priority>0.8</priority>
+</url>
+<url>
+<loc>http://localhost:3000/en/sectors/fish-farming-inputs</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="http://localhost:3000/fr/secteurs/intrants-piscicoles" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/sectors/fish-farming-inputs" />
+<xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/fr/secteurs/intrants-piscicoles" />
+<lastmod>2026-11-21T01:53:23.567Z</lastmod>
+<priority>0.8</priority>
+</url>
+<url>
+<loc>http://localhost:3000/fr/realisations/fistules-obstetricales-kasangulu</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="http://localhost:3000/fr/realisations/fistules-obstetricales-kasangulu" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/projects/obstetric-fistula-kasangulu" />
+<xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/fr/realisations/fistules-obstetricales-kasangulu" />
+<lastmod>2026-11-21T01:54:40.771Z</lastmod>
+<priority>0.6</priority>
+</url>
+<url>
+<loc>http://localhost:3000/en/projects/obstetric-fistula-kasangulu</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="http://localhost:3000/fr/realisations/fistules-obstetricales-kasangulu" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/projects/obstetric-fistula-kasangulu" />
+<xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/fr/realisations/fistules-obstetricales-kasangulu" />
+<lastmod>2026-11-21T01:54:40.771Z</lastmod>
+<priority>0.6</priority>
+</url>
+<url>
+<loc>http://localhost:3000/fr/realisations/fistules-miabi-lodja-wembo-nyama</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="http://localhost:3000/fr/realisations/fistules-miabi-lodja-wembo-nyama" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/projects/fistula-miabi-lodja-wembo-nyama" />
+<xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/fr/realisations/fistules-miabi-lodja-wembo-nyama" />
+<lastmod>2026-11-21T01:54:28.189Z</lastmod>
+<priority>0.6</priority>
+</url>
+<url>
+<loc>http://localhost:3000/en/projects/fistula-miabi-lodja-wembo-nyama</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="http://localhost:3000/fr/realisations/fistules-miabi-lodja-wembo-nyama" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/projects/fistula-miabi-lodja-wembo-nyama" />
+<xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/fr/realisations/fistules-miabi-lodja-wembo-nyama" />
+<lastmod>2026-11-21T01:54:28.189Z</lastmod>
+<priority>0.6</priority>
+</url>
+<url>
+<loc>http://localhost:3000/fr/realisations/fistules-hgr-muya</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="http://localhost:3000/fr/realisations/fistules-hgr-muya" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/projects/fistula-muya-general-hospital" />
+<xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/fr/realisations/fistules-hgr-muya" />
+<lastmod>2026-11-21T01:54:15.620Z</lastmod>
+<priority>0.6</priority>
+</url>
+<url>
+<loc>http://localhost:3000/en/projects/fistula-muya-general-hospital</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="http://localhost:3000/fr/realisations/fistules-hgr-muya" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/projects/fistula-muya-general-hospital" />
+<xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/fr/realisations/fistules-hgr-muya" />
+<lastmod>2026-11-21T01:54:15.620Z</lastmod>
+<priority>0.6</priority>
+</url>
+<url>
+<loc>http://localhost:3000/fr/realisations/fistules-saint-joseph-bakwa-mulumba</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="http://localhost:3000/fr/realisations/fistules-saint-joseph-bakwa-mulumba" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/projects/fistula-saint-joseph-bakwa-mulumba" />
+<xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/fr/realisations/fistules-saint-joseph-bakwa-mulumba" />
+<lastmod>2026-11-21T01:54:02.988Z</lastmod>
+<priority>0.6</priority>
+</url>
+<url>
+<loc>http://localhost:3000/en/projects/fistula-saint-joseph-bakwa-mulumba</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="http://localhost:3000/fr/realisations/fistules-saint-joseph-bakwa-mulumba" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/projects/fistula-saint-joseph-bakwa-mulumba" />
+<xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/fr/realisations/fistules-saint-joseph-bakwa-mulumba" />
+<lastmod>2026-11-21T01:54:02.988Z</lastmod>
+<priority>0.6</priority>
+</url>
+<url>
+<loc>http://localhost:3000/fr/realisations/fistules-hgr-bonzola</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="http://localhost:3000/fr/realisations/fistules-hgr-bonzola" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/projects/fistula-bonzola-general-hospital" />
+<xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/fr/realisations/fistules-hgr-bonzola" />
+<lastmod>2026-11-21T01:53:50.407Z</lastmod>
+<priority>0.6</priority>
+</url>
+<url>
+<loc>http://localhost:3000/en/projects/fistula-bonzola-general-hospital</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="http://localhost:3000/fr/realisations/fistules-hgr-bonzola" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/projects/fistula-bonzola-general-hospital" />
+<xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/fr/realisations/fistules-hgr-bonzola" />
+<lastmod>2026-11-21T01:53:50.407Z</lastmod>
+<priority>0.6</priority>
+</url>
+<url>
+<loc>http://localhost:3000/fr/realisations/fistules-hgr-tshibala</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="http://localhost:3000/fr/realisations/fistules-hgr-tshibala" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/projects/fistula-tshibala-general-hospital" />
+<xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/fr/realisations/fistules-hgr-tshibala" />
+<lastmod>2026-11-21T01:53:37.162Z</lastmod>
+<priority>0.6</priority>
+</url>
+<url>
+<loc>http://localhost:3000/en/projects/fistula-tshibala-general-hospital</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="http://localhost:3000/fr/realisations/fistules-hgr-tshibala" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/projects/fistula-tshibala-general-hospital" />
+<xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/fr/realisations/fistules-hgr-tshibala" />
+<lastmod>2026-11-21T01:53:37.162Z</lastmod>
+<priority>0.6</priority>
+</url>
+</urlset>
