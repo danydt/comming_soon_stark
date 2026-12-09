@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server'
 
 import type { Locale } from '@/i18n/routing'
 import { serverURL } from '@/lib/env'
+import { shareTargets } from '@/lib/social'
 
 import type { SiteSetting } from '@/payload-types'
 
@@ -65,23 +66,6 @@ export function SocialLinks({
       ))}
     </ul>
   )
-}
-
-/** Adresses de partage natives de chaque réseau (aucun script). */
-export function shareTargets(url: string, title: string) {
-  const u = encodeURIComponent(url)
-  const t = encodeURIComponent(title)
-  return [
-    { id: 'whatsapp', name: 'WhatsApp', href: `https://wa.me/?text=${t}%20${u}` },
-    { id: 'facebook', name: 'Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${u}` },
-    {
-      id: 'linkedin',
-      name: 'LinkedIn',
-      href: `https://www.linkedin.com/sharing/share-offsite/?url=${u}`,
-    },
-    { id: 'x', name: 'X', href: `https://x.com/intent/post?text=${t}&url=${u}` },
-    { id: 'email', name: 'E-mail', href: `mailto:?subject=${t}&body=${u}` },
-  ] as const
 }
 
 // X : le nom du réseau est déjà la lettre, pas de monogramme en double.
