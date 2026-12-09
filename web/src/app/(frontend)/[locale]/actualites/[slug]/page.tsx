@@ -34,18 +34,17 @@ async function load(params: Props['params']) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, post } = await load(params)
   if (!post) return {}
-  const meta = await pageMetadata({
+  return pageMetadata({
     locale,
+    kind: 'post',
+    type: 'article',
+    publishedTime: post.publishedAt,
     alternates: await detailAlternates('posts', post.id),
     title: post.title,
     description: post.excerpt,
     image: post.coverImage,
     meta: post.meta,
   })
-  return {
-    ...meta,
-    openGraph: { ...meta.openGraph, type: 'article', publishedTime: post.publishedAt },
-  }
 }
 
 export default async function PostPage({ params }: Props) {

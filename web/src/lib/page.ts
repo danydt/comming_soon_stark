@@ -47,10 +47,20 @@ export async function detailAlternates(
 
 type Seo = { title?: string | null; description?: string | null; image?: number | Media | null }
 
-const ogImage = (image: Seo['image']) =>
-  image && typeof image === 'object' && image.url
-    ? [{ url: image.sizes?.hero?.url ?? image.url, alt: image.alt ?? '' }]
-    : [{ url: '/brand/og-default.png', width: 1200, height: 630 }]
+/**
+ * Image de partage : celle du contenu (SEO, sinon couverture), sinon une image générée aux
+ * couleurs de la charte (`/og`, titre et sur-titre), sinon l'image par défaut (accueil).
+ */
+function ogImage(image: Seo['image'], generated?: { title?: string; eyebrow?: string }) {
+  if (image && typeof image === 'object' && image.url)
+    return [{ url: image.sizes?.hero?.url ?? image.url, alt: image.alt ?? '' }]
+  if (generated?.title) {
+    const query = new URLSearchParams({ title: generated.title })
+    if (generated.eyebrow) query.set('eyebrow', generated.eyebrow)
+    return [{ url: `/og?${query}`, width: 1200, height: 630, alt: generated.title }]
+  }
+  return [{ url: '/brand/og-default.png', width: 1200, height: 630 }]
+}
 
 /** Métadonnées d'une page : titre, description, canonique, hreflang et Open Graph. */
 export async function pageMetadata({
@@ -61,6 +71,9 @@ export async function pageMetadata({
   image,
   meta,
   isHome = false,
+  kind,
+  type = 'website',
+  publishedTime,
 }: {
   locale: Locale
   alternates: Alternates
@@ -69,6 +82,11 @@ export async function pageMetadata({
   image?: Seo['image']
   meta?: Seo | null
   isHome?: boolean
+  /** Type de contenu : sur-titre de l'image de partage générée (« Secteur », « Actualité »…). */
+  kind?: 'sector' | 'project' | 'product' | 'post'
+  type?: 'website' | 'article'
+  /** Date de publication (articles). */
+  publishedTime?: string | null
 }): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: 'meta' })
   const finalTitle = meta?.title || title
@@ -80,15 +98,22 @@ export async function pageMetadata({
       canonical: alternates[locale],
       languages: { ...alternates, 'x-default': alternates[routing.defaultLocale] },
     },
+    twitter: { card: 'summary_large_image' },
     openGraph: {
-      type: 'website',
+      type,
+      ...(type === 'article' && publishedTime ? { publishedTime } : {}),
       siteName: t('siteName'),
       title: finalTitle || t('siteName'),
       description: finalDescription,
       url: alternates[locale],
       locale: locale === 'fr' ? 'fr_FR' : 'en_US',
       alternateLocale: locale === 'fr' ? ['en_US'] : ['fr_FR'],
-      images: ogImage(meta?.image || image),
+      images: ogImage(
+        meta?.image || image,
+        isHome
+          ? undefined
+          : { title: finalTitle || t('siteName'), eyebrow: kind && t(`eyebrow.${kind}`) },
+      ),
     },
   }
 }

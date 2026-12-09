@@ -36,6 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const photo = product.photos?.find((p): p is Media => typeof p === 'object')
   return pageMetadata({
     locale,
+    kind: 'product',
     alternates: await detailAlternates('products', product.id),
     title: product.name,
     description: product.excerpt,

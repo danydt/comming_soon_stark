@@ -1,7 +1,13 @@
 {
   "meta": {
     "siteName": "Fondation Stark Hold Solutions",
-    "description": "Fondation Stark Hold Solutions (FSHS), a Congolese non-profit: maternal health, agriculture, livestock, fishing and fish farming."
+    "description": "Fondation Stark Hold Solutions (FSHS), a Congolese non-profit: maternal health, agriculture, livestock, fishing and fish farming.",
+    "eyebrow": {
+      "sector": "Sector",
+      "project": "Project",
+      "product": "Product",
+      "post": "News"
+    }
   },
   "common": {
     "skipToContent": "Skip to content",

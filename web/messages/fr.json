@@ -1,7 +1,13 @@
 {
   "meta": {
     "siteName": "Fondation Stark Hold Solutions",
-    "description": "La Fondation Stark Hold Solutions (FSHS), ASBL congolaise : santé maternelle, agriculture, élevage, pêche et pisciculture."
+    "description": "La Fondation Stark Hold Solutions (FSHS), ASBL congolaise : santé maternelle, agriculture, élevage, pêche et pisciculture.",
+    "eyebrow": {
+      "sector": "Secteur",
+      "project": "Réalisation",
+      "product": "Produit",
+      "post": "Actualité"
+    }
   },
   "common": {
     "skipToContent": "Aller au contenu",

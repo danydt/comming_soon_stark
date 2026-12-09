@@ -26,6 +26,10 @@ const nextConfig: NextConfig = {
     }
     return webpackConfig
   },
+  // Fichiers lus à l'exécution par la route /og (polices et logo des images de partage).
+  outputFileTracingIncludes: {
+    '/og': ['./src/assets/og/**', './public/brand/logo-mark.svg'],
+  },
   turbopack: {
     root: path.resolve(dirname),
   },

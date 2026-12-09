@@ -42,6 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!project) return {}
   return pageMetadata({
     locale,
+    kind: 'project',
     alternates: await detailAlternates('projects', project.id),
     title: project.title,
     description: project.summary,
