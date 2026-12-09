@@ -17,6 +17,7 @@ import { JsonLd } from './JsonLd'
 import { LocaleSwitcher, type Alternates } from './LocaleSwitcher'
 import { MobileMenu, type NavItem } from './MobileMenu'
 import { Container, SmartLink } from './primitives'
+import { SocialLinks, socialItems } from './social'
 
 /** Slug de la page d'accueil (pour que ses liens pointent vers /fr et non /fr/accueil). */
 export async function homeSlug(locale: Locale): Promise<string | undefined> {
@@ -74,12 +75,16 @@ export async function SiteShell({
     <LocaleSwitcher locale={locale} alternates={alternates} label={t('languageLabel')} />
   )
 
-  const social = [
-    // lucide 1.x ne fournit plus les logos de marques : monogrammes texte, sans dépendance.
-    { url: settings.facebookUrl, label: 'Facebook', mark: 'f' },
-    { url: settings.linkedinUrl, label: 'LinkedIn', mark: 'in' },
-    { url: settings.xUrl, label: 'X', mark: 'X' },
-  ].filter((s): s is typeof s & { url: string } => Boolean(s.url))
+  const social = socialItems(settings)
+  const socialLinks = (tone: 'light' | 'dark', className?: string) => (
+    <SocialLinks
+      items={social}
+      label={tf('follow')}
+      newTab={t('newTab')}
+      tone={tone}
+      className={className}
+    />
+  )
 
   const year = new Date().getFullYear()
 
@@ -135,6 +140,10 @@ export async function SiteShell({
           </nav>
 
           <div className="flex items-center gap-1">
+            {/* Réseaux : en-tête large seulement (place), sinon dans le menu mobile. */}
+            {social.length > 0 && (
+              <div className="mr-2 hidden xl:block">{socialLinks('light')}</div>
+            )}
             <div className="hidden lg:block">{switcher}</div>
             {donateHref && (
               <NextLink
@@ -150,6 +159,7 @@ export async function SiteShell({
             <MobileMenu
               items={nav}
               switcher={switcher}
+              footer={socialLinks('light')}
               labels={{
                 open: t('openMenu'),
                 close: t('closeMenu'),
@@ -259,28 +269,7 @@ export async function SiteShell({
                     {l.label}
                   </SmartLink>
                 ))}
-              {social.length > 0 && (
-                <ul aria-label={tf('follow')} className="ml-2 flex gap-1">
-                  {social.map(({ url, label, mark }) => (
-                    <li key={label}>
-                      <a
-                        href={url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${label} ${t('newTab')}`}
-                        className="inline-flex size-11 items-center justify-center rounded-md hover:bg-white/10"
-                      >
-                        <span
-                          aria-hidden="true"
-                          className="inline-flex size-8 items-center justify-center rounded-full border border-white/40 font-semibold"
-                        >
-                          {mark}
-                        </span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              )}
+              {socialLinks('dark', 'ml-2')}
             </div>
           </div>
         </Container>

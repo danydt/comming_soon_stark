@@ -13,6 +13,7 @@ import {
 } from '@/components/site/primitives'
 import { RichText } from '@/components/site/RichText'
 import { SiteShell } from '@/components/site/SiteShell'
+import { ShareLinks } from '@/components/site/social'
 import { getPathname } from '@/i18n/navigation'
 import { routing } from '@/i18n/routing'
 import { getProject, listSlugs } from '@/lib/content'
@@ -161,6 +162,7 @@ export default async function ProjectPage({ params }: Props) {
             <ButtonLinks className="mt-8" links={[contact]} />
           </aside>
         </div>
+        <ShareLinks locale={locale} path={alternates[locale]} title={project.title} />
       </Section>
 
       {team.length > 0 && (

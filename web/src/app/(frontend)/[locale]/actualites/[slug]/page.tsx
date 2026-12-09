@@ -8,6 +8,7 @@ import { Breadcrumb } from '@/components/site/nav'
 import { Container, MediaImage } from '@/components/site/primitives'
 import { RichText } from '@/components/site/RichText'
 import { SiteShell } from '@/components/site/SiteShell'
+import { ShareLinks } from '@/components/site/social'
 import { getPathname } from '@/i18n/navigation'
 import { routing } from '@/i18n/routing'
 import { serverURL } from '@/lib/env'
@@ -109,6 +110,7 @@ export default async function PostPage({ params }: Props) {
               ))}
             </ul>
           )}
+          <ShareLinks locale={locale} path={alternates[locale]} title={post.title} />
         </Container>
       </article>
     </SiteShell>

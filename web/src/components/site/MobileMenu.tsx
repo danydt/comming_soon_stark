@@ -27,10 +27,13 @@ export function MobileMenu({
   items,
   labels,
   switcher,
+  footer,
 }: {
   items: NavItem[]
   labels: { open: string; close: string; nav: string; menu: string }
   switcher: ReactNode
+  /** Contenu sous la navigation (réseaux sociaux), rendu côté serveur. */
+  footer?: ReactNode
 }) {
   const [open, setOpen] = useState(false)
   const panelId = useId()
@@ -140,6 +143,7 @@ export function MobileMenu({
                 ))}
               </ul>
             </nav>
+            {footer && <div className="px-4 pb-8">{footer}</div>}
           </div>,
           document.body,
         )}

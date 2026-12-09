@@ -31,7 +31,12 @@
     "next": "Suivant",
     "pageOf": "Page {page} sur {total}",
     "pagination": "Pagination",
-    "contactUs": "Nous contacter"
+    "contactUs": "Nous contacter",
+    "share": {
+      "title": "Partager",
+      "on": "Partager sur {network}",
+      "email": "Envoyer par e-mail"
+    }
   },
   "footer": {
     "contact": "Contact",
