@@ -1,4 +1,4 @@
-import { z } from 'zod'
+import { z } from 'zod/mini'
 
 import { CONTACT_SUBJECTS, CURRENCIES, SUPPORT_AREAS, SUPPORT_TYPES, TIME_SLOTS } from './options'
 
@@ -6,6 +6,7 @@ import { CONTACT_SUBJECTS, CURRENCIES, SUPPORT_AREAS, SUPPORT_TYPES, TIME_SLOTS 
  * Validation des formulaires, partagée entre le navigateur et la Server Action.
  * Les messages d'erreur sont des **codes** (`required`, `phone`…), traduits côté interface
  * avec next-intl (`forms.errors.<code>`).
+ * `zod/mini` (API fonctionnelle) plutôt que `zod` : ~30 Ko gzip de moins dans le navigateur (D35).
  */
 
 export const MESSAGE_MAX = { donation: 1000, contact: 2000 } as const
@@ -40,38 +41,42 @@ export function parseAmount(raw: unknown): number | undefined {
 
 const emptyToUndefined = (v: unknown) => (typeof v === 'string' && v.trim() === '' ? undefined : v)
 
+/** Équivalent de `z.preprocess` (absent de zod/mini) : nettoie la valeur avant validation. */
+const preprocess = <T extends z.ZodMiniType>(fn: (v: unknown) => unknown, schema: T) =>
+  z.pipe(z.transform(fn), schema)
+
 const name = z
   .string({ error: 'required' })
-  .trim()
-  .min(2, { error: 'required' })
-  .max(120, { error: 'tooLong' })
+  .check(z.trim(), z.minLength(2, { error: 'required' }), z.maxLength(120, { error: 'tooLong' }))
 
-const phone = z
-  .string({ error: 'required' })
-  .trim()
-  .min(1, { error: 'required' })
-  .transform((value, ctx) => {
+const phone = z.pipe(
+  z.string({ error: 'required' }).check(z.trim(), z.minLength(1, { error: 'required' })),
+  z.transform((value: string, ctx) => {
     const normalized = normalizePhone(value)
     if (!normalized) {
-      ctx.addIssue({ code: 'custom', message: 'phone' })
+      ctx.issues.push({ code: 'custom', message: 'phone', input: value })
       return z.NEVER
     }
     return normalized
-  })
+  }),
+)
 
-const optionalPhone = z.preprocess(emptyToUndefined, phone.optional())
+const optionalPhone = preprocess(emptyToUndefined, z.optional(phone))
 
-const email = z
-  .string({ error: 'required' })
-  .trim()
-  .min(1, { error: 'required' })
-  .max(200, { error: 'tooLong' })
-  .pipe(z.email({ error: 'email' }))
+const email = z.pipe(
+  z
+    .string({ error: 'required' })
+    .check(z.trim(), z.minLength(1, { error: 'required' }), z.maxLength(200, { error: 'tooLong' })),
+  z.email({ error: 'email' }),
+)
 
-const optionalEmail = z.preprocess(emptyToUndefined, email.optional())
+const optionalEmail = preprocess(emptyToUndefined, z.optional(email))
 
 const optionalText = (max: number) =>
-  z.preprocess(emptyToUndefined, z.string().trim().max(max, { error: 'tooLong' }).optional())
+  preprocess(
+    emptyToUndefined,
+    z.optional(z.string().check(z.trim(), z.maxLength(max, { error: 'tooLong' }))),
+  )
 
 const consent = z.literal('on', { error: 'consent' })
 
@@ -79,46 +84,44 @@ const choice = <T extends readonly [string, ...string[]]>(values: T) =>
   z.enum(values, { error: 'required' })
 
 const optionalChoice = <T extends readonly [string, ...string[]]>(values: T) =>
-  z.preprocess(emptyToUndefined, z.enum(values, { error: 'required' }).optional())
+  preprocess(emptyToUndefined, z.optional(z.enum(values, { error: 'required' })))
 
 /** Contexte transmis par des champs cachés (jamais saisi par le visiteur). */
 const context = {
-  locale: z.enum(['fr', 'en']).catch('fr'),
-  sourcePage: z
-    .string()
-    .trim()
-    .max(300)
-    .regex(/^\/[^\s]*$/)
-    .optional()
-    .catch(undefined),
+  locale: z.catch(z.enum(['fr', 'en']), 'fr'),
+  sourcePage: z.catch(
+    z.optional(z.string().check(z.trim(), z.maxLength(300), z.regex(/^\/[^\s]*$/))),
+    undefined,
+  ),
 }
 
-export const donationSchema = z
-  .object({
+export const donationSchema = z.pipe(
+  z.object({
     name,
     phone,
     email: optionalEmail,
     supportType: choice(SUPPORT_TYPES),
     area: optionalChoice(SUPPORT_AREAS),
-    amount: z.preprocess(
+    amount: preprocess(
       parseAmount,
-      z
-        .number({ error: 'amount' })
-        .positive({ error: 'amount' })
-        .max(1_000_000_000, { error: 'amount' })
-        .optional(),
+      z.optional(
+        z
+          .number({ error: 'amount' })
+          .check(z.positive({ error: 'amount' }), z.lte(1_000_000_000, { error: 'amount' })),
+      ),
     ),
     currency: optionalChoice(CURRENCIES),
     timeSlot: optionalChoice(TIME_SLOTS),
     message: optionalText(MESSAGE_MAX.donation),
     consent,
     ...context,
-  })
+  }),
   // Une devise n'a de sens qu'avec un montant ; par défaut, le dollar.
-  .transform(({ currency, ...data }) => ({
+  z.transform(({ currency, ...data }) => ({
     ...data,
     currency: data.amount === undefined ? undefined : (currency ?? 'USD'),
-  }))
+  })),
+)
 
 export const contactSchema = z.object({
   name,
@@ -129,9 +132,11 @@ export const contactSchema = z.object({
   product: optionalText(200),
   message: z
     .string({ error: 'required' })
-    .trim()
-    .min(10, { error: 'messageShort' })
-    .max(MESSAGE_MAX.contact, { error: 'tooLong' }),
+    .check(
+      z.trim(),
+      z.minLength(10, { error: 'messageShort' }),
+      z.maxLength(MESSAGE_MAX.contact, { error: 'tooLong' }),
+    ),
   consent,
   ...context,
 })
@@ -142,7 +147,9 @@ export type ContactInput = z.output<typeof contactSchema>
 export type FieldErrors = Partial<Record<string, string>>
 
 /** Premier code d'erreur par champ (`{ phone: 'phone', consent: 'consent' }`). */
-export function fieldErrors(error: z.ZodError): FieldErrors {
+export function fieldErrors(error: {
+  issues: readonly { path: readonly PropertyKey[]; message: string }[]
+}): FieldErrors {
   const out: FieldErrors = {}
   for (const issue of error.issues) {
     const key = String(issue.path[0] ?? 'form')

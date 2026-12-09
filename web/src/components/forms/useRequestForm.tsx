@@ -10,7 +10,7 @@ import {
   type RefObject,
   type ReactNode,
 } from 'react'
-import type { ZodType } from 'zod'
+import type { ZodMiniType } from 'zod/mini'
 
 import { issueFormToken, type FormState } from '@/lib/forms/actions'
 import { fieldErrors, type FieldErrors } from '@/lib/forms/schemas'
@@ -29,7 +29,7 @@ type Action = (prev: FormState, formData: FormData) => Promise<FormState>
  */
 export function useRequestForm(
   action: Action,
-  schema: ZodType,
+  schema: ZodMiniType,
   messages: FormMessages,
   formRef: RefObject<HTMLFormElement | null>,
 ) {
