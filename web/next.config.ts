@@ -30,6 +30,13 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     '/og': ['./src/assets/og/**', './public/brand/logo-mark.svg'],
   },
+  async headers() {
+    return [
+      // L'administration ne doit jamais être indexée (robots.txt ne suffit pas : une page
+      // interdite au robot peut quand même apparaître dans les résultats si elle est liée).
+      { source: '/admin/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+    ]
+  },
   turbopack: {
     root: path.resolve(dirname),
   },

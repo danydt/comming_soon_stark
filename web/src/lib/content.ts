@@ -307,3 +307,32 @@ export const listPartners = cached(
     ).docs,
   (locale) => [tags.collection('partners', locale)],
 )
+
+/* ---------------------------------------------------------------- Sitemap */
+
+export type SitemapDoc = { slugs: Record<Locale, string>; updatedAt: string }
+
+/** Contenus publiés d'une collection, avec leur slug dans chaque langue (sitemap.xml). */
+export const listForSitemap = cached(
+  'sitemap',
+  async (collection: 'pages' | 'sectors' | 'projects' | 'products' | 'posts') => {
+    const res = await (
+      await payload()
+    ).find({
+      collection,
+      locale: 'all',
+      depth: 0,
+      limit: 1000,
+      pagination: false,
+      select: { slug: true, updatedAt: true },
+      ...PUBLIC,
+    })
+    return (res.docs as unknown as { slug?: Partial<Record<Locale, string>>; updatedAt: string }[])
+      .filter((d) => d.slug?.fr)
+      .map((d): SitemapDoc => ({
+        slugs: { fr: d.slug!.fr!, en: d.slug!.en || d.slug!.fr! },
+        updatedAt: d.updatedAt,
+      }))
+  },
+  (collection) => [tags.collection(collection, 'fr'), tags.collection(collection, 'en')],
+)
