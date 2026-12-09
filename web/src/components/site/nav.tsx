@@ -1,8 +1,11 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import NextLink from 'next/link'
 
+import { serverURL } from '@/lib/env'
+import { breadcrumbLd } from '@/lib/jsonld'
 import { cn } from '@/lib/utils'
 
+import { JsonLd } from './JsonLd'
 import { Container } from './primitives'
 
 /** Fil d'Ariane (le dernier élément est la page courante). */
@@ -15,6 +18,7 @@ export function Breadcrumb({
 }) {
   return (
     <Container className="pt-6">
+      <JsonLd data={breadcrumbLd(items, serverURL())} />
       <nav aria-label={label}>
         <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-text-muted">
           {items.map((item, i) => {

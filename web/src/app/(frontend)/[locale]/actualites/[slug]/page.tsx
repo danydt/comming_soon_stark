@@ -3,12 +3,15 @@ import { notFound } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
 
 import { formatDate } from '@/components/site/cards'
+import { JsonLd } from '@/components/site/JsonLd'
 import { Breadcrumb } from '@/components/site/nav'
 import { Container, MediaImage } from '@/components/site/primitives'
 import { RichText } from '@/components/site/RichText'
 import { SiteShell } from '@/components/site/SiteShell'
 import { getPathname } from '@/i18n/navigation'
 import { routing } from '@/i18n/routing'
+import { serverURL } from '@/lib/env'
+import { articleLd } from '@/lib/jsonld'
 import { getPost, listSlugs } from '@/lib/content'
 import { hrefFor } from '@/lib/links'
 import { detailAlternates, initLocale, pageMetadata } from '@/lib/page'
@@ -59,6 +62,7 @@ export default async function PostPage({ params }: Props) {
 
   return (
     <SiteShell locale={locale} alternates={alternates} currentPath={alternates[locale]}>
+      <JsonLd data={articleLd(post, `${serverURL()}${alternates[locale]}`, locale, serverURL())} />
       <Breadcrumb
         label={tc('breadcrumb')}
         items={[

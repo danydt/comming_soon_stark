@@ -8,9 +8,12 @@ import { ChatLauncher } from '@/components/chat'
 import { getPathname } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import { getFooter, getHeader, getSettings } from '@/lib/content'
+import { serverURL } from '@/lib/env'
+import { organizationLd } from '@/lib/jsonld'
 import { hrefFor, resolveLink, type ResolvedLink } from '@/lib/links'
 import { cn } from '@/lib/utils'
 
+import { JsonLd } from './JsonLd'
 import { LocaleSwitcher, type Alternates } from './LocaleSwitcher'
 import { MobileMenu, type NavItem } from './MobileMenu'
 import { Container, SmartLink } from './primitives'
@@ -159,6 +162,7 @@ export async function SiteShell({
       </header>
 
       <main id="contenu" tabIndex={-1} className="outline-none">
+        <JsonLd data={organizationLd(settings, locale, serverURL())} />
         {children}
       </main>
 
