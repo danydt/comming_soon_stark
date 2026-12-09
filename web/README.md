@@ -13,6 +13,7 @@ Site bilingue (FR/EN) de la **Fondation Stark Hold Solutions**. Le contenu est g
 4. [Base de données et migrations](#4-base-de-données-et-migrations)
 5. [Déployer sur Vercel](#5-déployer-sur-vercel)
 6. [Commandes](#6-commandes)
+7. [Mise en production (check-list)](#7-mise-en-production-check-list)
 
 ---
 
@@ -88,17 +89,12 @@ Le site n'utilise qu'une seule base. Son mode de gestion change au passage en pr
 - `pnpm dev` synchronise automatiquement le schéma (`push`) dans la base Supabase.
 - Le build Vercel ne lance **pas** de migrations.
 
-**Passage en production (phase 5)**
-
-1. Remise à zéro des données de test : suppression du schéma `payload` et vidage du bucket `media`. Un script dédié, avec confirmation, sera fourni.
-2. `pnpm migrate:create initial`, qui produit une migration versionnée dans `src/migrations/`, à committer.
-3. `pnpm migrate:prod`, qui applique les migrations via le pooler en mode session (`DATABASE_URI_MIGRATIONS`).
-4. `pnpm seed:admin`, puis le chargement du contenu réel.
+**Passage en production** : voir la [check-list de la section 7](#7-mise-en-production-check-list). La migration initiale est déjà versionnée (`src/migrations/`).
 
 **Ensuite (production)**
 
 - Toute modification du modèle passe par `pnpm migrate:create <nom>`, puis un commit.
-- La commande de build Vercel devient `pnpm migrate:prod && pnpm build`.
+- Sur Vercel, le script `vercel-build` applique les migrations (`pnpm migrate:prod`) **uniquement pour l'environnement Production**, puis lance le build. Les déploiements Preview partagent la même base et ne migrent jamais.
 - `push` reste réservé au développement : il n'est jamais actif quand `NODE_ENV=production`.
 
 ## 5. Déployer sur Vercel
@@ -108,7 +104,7 @@ Le site n'utilise qu'une seule base. Son mode de gestion change au passage en pr
 3. **Node.js** : 24.x, dans Project Settings → General.
 4. **Environment Variables** : saisissez toutes les variables de la section 3, pour _Production_ et _Preview_. `NEXT_PUBLIC_SERVER_URL` doit valoir l'URL de l'environnement concerné.
 5. Lancez le déploiement, puis vérifiez `/fr`, `/en` et `/admin` sur l'URL `*.vercel.app`.
-6. Domaine `fondationstarkhold.org` : la bascule a lieu le 20 novembre 2026, selon la procédure de [`../coming-soon/README.md`](../coming-soon/README.md). Seuls les enregistrements A et CNAME `www` changent ; ne touchez jamais aux MX.
+6. Domaine `fondationstarkhold.org` : voir la section 7 et la procédure de [`../coming-soon/README.md`](../coming-soon/README.md). Seuls les enregistrements A et CNAME `www` changent ; ne touchez jamais aux MX.
 
 ## 6. Commandes
 
@@ -127,6 +123,60 @@ Le site n'utilise qu'une seule base. Son mode de gestion change au passage en pr
 | `pnpm seed:admin`                    | Crée ou promeut le premier administrateur (idempotent)                   |
 | `pnpm seed`                          | Contenu initial FR/EN depuis `docs/contenu-source.md` (idempotent)       |
 | `pnpm check:supabase`                | Vérifie que le schéma `payload` n'est pas exposé par l'API REST Supabase |
+| `pnpm db:reset`                      | **Efface tout** (médias, comptes, contenu). Exige `RESET_CONFIRM`        |
+
+## 7. Mise en production (check-list)
+
+À dérouler dans l'ordre. Les étapes marquées 🔒 sont faites par vous (comptes, secrets, DNS) : aucun secret ne doit être collé dans une conversation ou un commit.
+
+### A. Comptes et offres
+
+- [ ] 🔒 **Vercel** : compte de la fondation, projet importé depuis GitHub (section 5).
+- [ ] 🔒 **Supabase** : passer le projet en offre **Pro**. Sur l'offre gratuite, un projet est mis en pause après 7 jours sans activité, et le site tombe (c'est arrivé le 09/12/2026 pendant le développement).
+- [ ] 🔒 **Resend** (ou SMTP LWS) : compte, domaine `fondationstarkhold.org` ajouté, clé API créée.
+- [ ] 🔒 Comptes **Facebook / LinkedIn / X** de la fondation, s'ils existent.
+
+### B. Variables d'environnement Vercel (Production)
+
+Toutes celles de [`.env.example`](.env.example), avec en particulier :
+
+- [ ] `NEXT_PUBLIC_SERVER_URL=https://fondationstarkhold.org` (sans « / » final ; il sert au sitemap, aux balises canoniques et aux images de partage).
+- [ ] `PAYLOAD_SECRET` : **nouveau** secret, différent de celui du développement.
+- [ ] `DATABASE_URI` (port 6543) **et** `DATABASE_URI_MIGRATIONS` (port 5432) : le second sert à `vercel-build`.
+- [ ] `S3_*`, `SUPABASE_URL`, `EMAIL_*`, `RESEND_API_KEY` (ou `SMTP_*`), `CHAT_PROVIDER=whatsapp`.
+- [ ] Ne **jamais** saisir la clé `service_role` de Supabase : le site n'en a pas besoin.
+
+### C. Base de données (remise à zéro puis contenu réel)
+
+1. [ ] Vérifier que plus personne ne travaille sur les données de test.
+2. [ ] `pnpm db:reset` avec `RESET_CONFIRM=fondationstarkhold.org` : supprime les médias (fichiers du bucket compris) et le schéma `payload`, puis le recrée vide. **Irréversible.**
+3. [ ] `pnpm migrate:prod` : crée les tables à partir de `src/migrations/`.
+4. [ ] `pnpm seed:admin` : premier administrateur (`ADMIN_*` dans `.env`).
+5. [ ] `pnpm seed` : contenu de `docs/contenu-source.md`, puis remplacer dans l'admin chaque `[À FOURNIR : …]`.
+6. [ ] `pnpm check:supabase` : le schéma `payload` ne doit pas être exposé.
+7. [ ] Admin → Utilisateurs : créer les comptes **éditeur** de l'équipe (rôle « Éditeur »). Voir [`../docs/guide-editeur.md`](../docs/guide-editeur.md).
+
+### D. Déploiement
+
+1. [ ] Déployer en Production (Vercel lance `vercel-build` : migrations puis build).
+2. [ ] Sur l'URL `*.vercel.app` : `/fr`, `/en`, `/admin`, un formulaire de contact et un de don (e-mails reçus ?).
+3. [ ] **Vercel → Settings → Caches → « Purge Data Cache »** (selon la version de l’interface : « Data Cache ») : le seed ne déclenche pas la revalidation (D20), une purge garantit que les pages affichent le contenu réel.
+
+### E. Domaine (zone DNS LWS)
+
+- [ ] Procédure détaillée : [`../coming-soon/README.md`](../coming-soon/README.md). Valeurs A et CNAME à relever dans Vercel → Settings → Domains (propres au projet, D7).
+- [ ] Ne modifier que `A @` et `CNAME www`. **Ne jamais toucher aux MX** ni aux TXT existants : la messagerie `@fondationstarkhold.org` en dépend.
+- [ ] Resend : **ajouter** les enregistrements qu'il indique (TXT SPF/DKIM et, sur le sous-domaine `send`, l'enregistrement MX de retour). Ce sont des ajouts sur un sous-domaine : les MX de la racine ne changent pas.
+- [ ] Mettre à jour la date de bascule du compte à rebours de la page de lancement, si elle est encore en ligne.
+
+### F. Après la mise en ligne
+
+- [ ] Admin → Réglages : URLs Facebook / LinkedIn / X (elles s'affichent automatiquement dans l'en-tête, le menu et le pied de page).
+- [ ] Google Search Console : valider le domaine, envoyer `https://fondationstarkhold.org/sitemap.xml`.
+- [ ] Test des résultats enrichis (search.google.com/test/rich-results) sur l'accueil, une réalisation et une actualité.
+- [ ] PageSpeed Insights (mobile) sur l'accueil, Santé et Contact.
+- [ ] Vercel → Analytics et Speed Insights : activer les deux onglets du projet.
+- [ ] Laisser la page de lancement sur LWS quelques jours en secours, puis remettre le TTL DNS à 3600 s.
 
 ## Structure
 
