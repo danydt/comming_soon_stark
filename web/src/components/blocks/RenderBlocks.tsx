@@ -1,3 +1,5 @@
+import { ArrowRight } from 'lucide-react'
+import NextLink from 'next/link'
 import { getTranslations } from 'next-intl/server'
 
 import {
@@ -32,7 +34,7 @@ import {
   listSectors,
   listTeam,
 } from '@/lib/content'
-import { resolveLink, type ResolvedLink } from '@/lib/links'
+import { hrefFor, resolveLink, type ResolvedLink } from '@/lib/links'
 import { cn } from '@/lib/utils'
 import type { Page, Project, Sector } from '@/payload-types'
 
@@ -270,6 +272,37 @@ async function BlockSwitch({ block, ctx }: { block: Block; ctx: Ctx }) {
 
 type BlockOf<T extends Block['blockType']> = Extract<Block, { blockType: T }>
 
+/** Une actualité de moins de 90 jours est signalée dans l'ouverture (« En ce moment »). */
+const NOW_WINDOW_MS = 90 * 24 * 60 * 60 * 1000
+const isRecent = (iso: string) => Date.now() - new Date(iso).getTime() <= NOW_WINDOW_MS
+
+async function NowBanner({ locale, dark }: { locale: Locale; dark: boolean }) {
+  const { docs } = await listPosts(locale, 1, 1)
+  const post = docs[0]
+  if (!post || !isRecent(post.publishedAt)) return null
+  const t = await getTranslations({ locale, namespace: 'posts' })
+  return (
+    <NextLink
+      href={hrefFor(locale, 'posts', post.slug)}
+      className={cn(
+        'group mb-8 inline-flex max-w-full items-center gap-3 rounded-full py-1.5 pr-4 pl-1.5 text-sm backdrop-blur-sm transition-colors',
+        dark
+          ? 'bg-white/15 text-white hover:bg-white/25'
+          : 'border border-line bg-surface text-brand-black hover:border-brand-red',
+      )}
+    >
+      <span className="shrink-0 rounded-full bg-brand-red px-3 py-1 text-xs font-semibold text-white">
+        {t('now')}
+      </span>
+      <span className="truncate font-semibold">{post.title}</span>
+      <ArrowRight
+        aria-hidden="true"
+        className="size-4 shrink-0 transition-transform group-hover:translate-x-0.5"
+      />
+    </NextLink>
+  )
+}
+
 function Hero({ block, ctx }: { block: BlockOf<'hero'>; ctx: Ctx }) {
   const hasImage = Boolean(block.image && typeof block.image === 'object')
   const Title = ctx.first ? 'h1' : 'h2'
@@ -278,6 +311,7 @@ function Hero({ block, ctx }: { block: BlockOf<'hero'>; ctx: Ctx }) {
       <section className="bg-surface-warm">
         <Container className="py-16 sm:py-24">
           <div className="max-w-3xl">
+            {ctx.first && <NowBanner locale={ctx.locale} dark={false} />}
             {block.eyebrow && (
               <p className="eyebrow mb-5 text-[0.8125rem] sm:text-sm">{block.eyebrow}</p>
             )}
@@ -303,6 +337,7 @@ function Hero({ block, ctx }: { block: BlockOf<'hero'>; ctx: Ctx }) {
       <div aria-hidden="true" className="photo-scrim absolute inset-0 -z-10" />
       <Container className="pt-32 pb-14 sm:pb-20 lg:pb-24">
         <div className="max-w-3xl">
+          {ctx.first && <NowBanner locale={ctx.locale} dark />}
           {block.eyebrow && (
             <p className="eyebrow mb-5 text-[0.8125rem] text-[#e6e6e6] sm:text-sm">
               {block.eyebrow}
@@ -383,10 +418,18 @@ async function LatestPosts({ block, ctx }: { block: BlockOf<'latestPosts'>; ctx:
   return (
     <Section>
       <SectionHeading eyebrow={block.eyebrow} title={block.heading ?? t('latest')} />
-      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {docs.map((p) => (
-          <li key={p.id} className="reveal">
-            <PostCard post={p} locale={ctx.locale} />
+      {/* La plus récente en grand, les suivantes dessous : l'œil va d'abord à la dernière activité. */}
+      <ul className="grid gap-5 sm:grid-cols-2">
+        {docs.map((p, i) => (
+          <li
+            key={p.id}
+            // La première occupe toute la largeur ; la dernière aussi si elle resterait seule.
+            className={cn(
+              'reveal',
+              (i === 0 || (i === docs.length - 1 && docs.length % 2 === 0)) && 'sm:col-span-2',
+            )}
+          >
+            <PostCard post={p} locale={ctx.locale} featured={i === 0} />
           </li>
         ))}
       </ul>

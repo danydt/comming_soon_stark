@@ -118,7 +118,9 @@
     },
     "empty": "Aucune actualité publiée pour le moment.",
     "back": "Toutes les actualités",
-    "published": "Publié le {date}"
+    "published": "Publié le {date}",
+    "now": "En ce moment",
+    "readMore": "Lire la suite"
   },
   "team": {
     "initials": "Initiales de {name}",

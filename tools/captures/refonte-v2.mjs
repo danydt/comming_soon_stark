@@ -22,6 +22,8 @@ const PAGES = [
   ['agriculture', '/fr/secteurs/agriculture'],
   ['realisation', '/fr/realisations/fistules-hgr-muya'],
   ['a-propos', '/fr/a-propos'],
+  ['actualite-masa', '/fr/actualites/briefing-relais-communautaires-masa'],
+  ['realisation-masa', '/fr/realisations/campagne-fistules-hgr-masa'],
 ]
 
 const browser = await chromium.launch()

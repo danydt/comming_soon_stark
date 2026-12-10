@@ -33,3 +33,10 @@ Mise en page d'un grand site d'ONG santé (récit en photos, grands titres, chif
 | Intrants piscicoles | `rChymaINWJg` · `mMRi4rf92D4` · `uJ8VncOtwyU` |
 
 Règle : une image libre **illustre un secteur**, elle ne représente jamais nos bénéficiaires, nos patientes ni nos équipes.
+
+## Mise en avant des dernières activités (10/12/2026, D45)
+
+- **Bandeau « En ce moment »** dans l'ouverture de l'accueil : lien vers la dernière actualité publiée, s'il y en a une de moins de 90 jours. Automatique, rien à régler dans l'admin.
+- **« À la une »** : le bloc Actualités de l'accueil est placé juste sous l'ouverture. La plus récente s'affiche en grande carte, les suivantes dessous. L'ordre des blocs reste modifiable dans l'admin (Pages → Accueil).
+- **Campagne de Masa** (01–12/12/2026) : réalisation et actualité créées et publiées **depuis l'admin** avec un compte Éditeur (test du circuit de publication), puis reprises dans le seed pour survivre à la remise à zéro. Photos : `photos/masa-2026-1.jpeg` à `-7` (photos brutes de la séance ; les affiches WhatsApp à bandeau ne sont pas utilisées). Les 4 vidéos WhatsApp ne sont pas publiées (16 à 20 Mo, au-delà de la limite d'envoi de 4,5 Mo de Vercel).
+- Captures : `actualite-masa-*.png`, `realisation-masa-*.png`, `accueil-*.png`.

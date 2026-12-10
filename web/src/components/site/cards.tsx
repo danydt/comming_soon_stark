@@ -157,27 +157,47 @@ export async function ProjectCard({ project, locale }: { project: Project; local
 
 /* ------------------------------------------------------------- Actualité */
 
-export async function PostCard({ post, locale }: { post: Post; locale: Locale }) {
+/** `featured` : grande carte horizontale (« À la une » de l'accueil). */
+export async function PostCard({
+  post,
+  locale,
+  featured = false,
+}: {
+  post: Post
+  locale: Locale
+  featured?: boolean
+}) {
   const t = await getTranslations({ locale, namespace: 'posts' })
   return (
-    <article className={cardBase}>
+    <article className={cn(cardBase, featured && 'lg:flex-row')}>
       {post.coverImage && typeof post.coverImage === 'object' && (
-        <div className="relative aspect-[16/10] overflow-hidden bg-surface-warm">
+        <div
+          className={cn(
+            'relative aspect-[16/10] overflow-hidden bg-surface-warm',
+            featured && 'lg:aspect-auto lg:min-h-96 lg:w-3/5 lg:shrink-0',
+          )}
+        >
           <MediaImage
             media={post.coverImage}
-            size="card"
+            size={featured ? 'hero' : 'card'}
             fill
-            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            sizes={
+              featured
+                ? '(min-width: 1024px) 60vw, 100vw'
+                : '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw'
+            }
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
         </div>
       )}
-      <div className="flex flex-1 flex-col p-6">
+      <div
+        className={cn('flex flex-1 flex-col p-6', featured && 'sm:p-8 lg:justify-center lg:p-10')}
+      >
         <p className="eyebrow mb-2 text-xs">
           {t(`categories.${post.category}`)} ·{' '}
           <time dateTime={post.publishedAt}>{formatDate(locale, post.publishedAt)}</time>
         </p>
-        <h3 className="text-lg leading-snug">
+        <h3 className={featured ? 'text-2xl leading-tight sm:text-3xl' : 'text-lg leading-snug'}>
           <NextLink
             href={hrefFor(locale, 'posts', post.slug)}
             className={cn(stretched, 'rounded-sm group-hover:text-brand-red')}
@@ -185,7 +205,22 @@ export async function PostCard({ post, locale }: { post: Post; locale: Locale })
             {post.title}
           </NextLink>
         </h3>
-        <p className="mt-3 line-clamp-3 text-[0.9375rem] text-text-muted">{post.excerpt}</p>
+        <p
+          className={cn(
+            'mt-3 text-text-muted',
+            featured ? 'text-base sm:text-lg' : 'line-clamp-3 text-[0.9375rem]',
+          )}
+        >
+          {post.excerpt}
+        </p>
+        {featured && (
+          <p
+            aria-hidden="true"
+            className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-red"
+          >
+            {t('readMore')} <ArrowRight className="size-4" />
+          </p>
+        )}
       </div>
     </article>
   )
