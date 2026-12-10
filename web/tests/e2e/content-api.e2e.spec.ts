@@ -22,15 +22,21 @@ test.describe('API publique', () => {
   }) => {
     for (const query of ['projects?limit=50&depth=0', 'projects?limit=50&depth=0&draft=true']) {
       const { totalDocs, docs } = await list(request, query)
-      expect(totalDocs).toBe(6)
-      expect(docs.map((d) => d.slug)).not.toContain('fistules-fistula-foundation')
+      expect(totalDocs).toBe(7)
       expect(docs.map((d) => d.slug)).not.toContain('infrastructures-boma-tshela')
     }
   })
 
-  test('la Fistula Foundation n’apparaît pas parmi les partenaires', async ({ request }) => {
-    const { docs } = await list(request, 'partners?limit=50&depth=0&draft=true')
-    expect(docs.map((d) => d.name)).not.toContain('Fistula Foundation')
+  // D45 : partenaire publiable depuis le 10/12/2026, montants toujours non publiés.
+  test('la Fistula Foundation est publiée, sa campagne sans montant', async ({ request }) => {
+    const partners = await list(request, 'partners?limit=50&depth=0')
+    expect(partners.docs.map((d) => d.name)).toContain('Fistula Foundation')
+    const { docs } = await list(
+      request,
+      'projects?depth=0&where[slug][equals]=campagne-fistules-hgr-masa',
+    )
+    expect(docs).toHaveLength(1)
+    expect(docs[0].amount ?? null).toBeNull()
   })
 
   test('les produits et marques d’exemple restent invisibles', async ({ request }) => {

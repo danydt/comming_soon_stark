@@ -116,15 +116,18 @@ describe('outils du seed', () => {
 })
 
 describe('règles de contenu du seed', () => {
-  it('la Fistula Foundation reste en brouillon, sans montant', () => {
-    expect(PARTNERS.find((p) => p.key === 'fistula-foundation')?.status).toBe('draft')
+  // D45 : partenariat publiable depuis le 10/12/2026, montants toujours non publiés.
+  it('la Fistula Foundation est publiée, sans aucun montant', () => {
+    const partner = PARTNERS.find((p) => p.key === 'fistula-foundation')
+    expect(partner?.status).toBe('published')
+    expect(JSON.stringify(partner?.data)).not.toMatch(/négociation|negotiation/i)
     const project = PROJECTS.find((p) => p.key === 'fistula-foundation')
-    expect(project?.status).toBe('draft')
+    expect(project?.status).toBe('published')
     expect(project?.data.amount).toBeUndefined()
   })
   it('seuls les projets de santé sont publiés', () => {
     const published = PROJECTS.filter((p) => p.status === 'published')
-    expect(published).toHaveLength(6)
+    expect(published).toHaveLength(7)
     for (const p of published) expect(p.data.sector).toEqual({ __ref: ['sectors', 'sante'] })
   })
   it('les montants hors périmètre ne sont pas affichés', () => {
