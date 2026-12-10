@@ -40,3 +40,20 @@ Règle : une image libre **illustre un secteur**, elle ne représente jamais nos
 - **« À la une »** : le bloc Actualités de l'accueil est placé juste sous l'ouverture. La plus récente s'affiche en grande carte, les suivantes dessous. L'ordre des blocs reste modifiable dans l'admin (Pages → Accueil).
 - **Campagne de Masa** (01–12/12/2026) : réalisation et actualité créées et publiées **depuis l'admin** avec un compte Éditeur (test du circuit de publication), puis reprises dans le seed pour survivre à la remise à zéro. Photos : `photos/masa-2026-1.jpeg` à `-7` (photos brutes de la séance ; les affiches WhatsApp à bandeau ne sont pas utilisées). Les 4 vidéos WhatsApp ne sont pas publiées (16 à 20 Mo, au-delà de la limite d'envoi de 4,5 Mo de Vercel).
 - Captures : `actualite-masa-*.png`, `realisation-masa-*.png`, `accueil-*.png`.
+
+## En cours : intros photo des pages internes (branche `feat/intros-photo`, 10/12/2026)
+
+Demande du client : plus de simples bandeaux beiges en tête des pages internes. On veut de l'immersion : des visages qui sourient, la vie, l'espoir, comme les portraits du site de la Fistula Foundation (portraits serrés, une personne, regard ou sourire, lumière chaude, style documentaire ; on reprend l'esprit, jamais leurs images).
+
+Décidé :
+- **Option A** : intro photo immersive sur **toutes** les pages internes (À propos, Secteurs et chaque secteur, Réalisations, Actualités, Produits, Intrants, Contact, Nous soutenir…). Le bandeau beige ne reste qu'en repli si aucune photo n'est disponible.
+- Le bandeau **« En ce moment »** (pastille rouge vers la dernière actualité) ne doit s'afficher **que sur l'accueil** : il apparaît à tort sur À propos (`NowBanner`, `ctx.first` dans `RenderBlocks.tsx`).
+- Photos libres de droits autorisées par le client (Unsplash, Pexels…), y compris pour les intrants alimentaires. Règle : une image libre **illustre**, elle n'est jamais présentée comme une bénéficiaire, une patiente ou l'équipe ; texte alternatif « Illustration — photo : <auteur> / <site> ».
+
+Prochaines étapes :
+1. **Choisir les photos** : sélection par page, montrée au client avant tout téléchargement. Sur l'ancienne machine de dev, les images d'Unsplash et de Pexels ne s'affichaient pas (certificat refusé) : à refaire depuis un autre réseau, ou bien le client dépose ses photos dans `photos/`.
+2. **Modèle** : Réglages → nouvel onglet « En-têtes des pages » (une image par page de liste + une image par défaut). Changement de schéma : `pnpm db:push` en dev et migration pour la prod, **avec l'accord du client**.
+3. `PageHeader` : photo plein cadre avec voile sombre et titre en blanc (comme l'ouverture de l'accueil, en moins haut) pour toutes les pages ; carte qui chevauche conservée sur les fiches de détail si elle reste lisible.
+4. `NowBanner` limité à la page d'accueil.
+5. En attendant les photos libres : photos de Masa où les relais sourient (`masa-2026-2`, `-4`, `-5`).
+6. Tests, captures mobile et ordinateur, commit, puis validation du client.
