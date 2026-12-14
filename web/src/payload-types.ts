@@ -2265,6 +2265,10 @@ export interface SiteSetting {
    * Texte proposé quand on ouvre la discussion (une version par langue).
    */
   whatsappMessage: string;
+  sectorsHeader?: (number | null) | Media;
+  projectsHeader?: (number | null) | Media;
+  postsHeader?: (number | null) | Media;
+  productsHeader?: (number | null) | Media;
   xUrl?: string | null;
   linkedinUrl?: string | null;
   facebookUrl?: string | null;
@@ -2370,6 +2374,10 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   branchOffice?: T;
   whatsappNumber?: T;
   whatsappMessage?: T;
+  sectorsHeader?: T;
+  projectsHeader?: T;
+  postsHeader?: T;
+  productsHeader?: T;
   xUrl?: T;
   linkedinUrl?: T;
   facebookUrl?: T;

@@ -39,7 +39,7 @@ import { cn } from '@/lib/utils'
 import type { Page, Project, Sector } from '@/payload-types'
 
 type Block = NonNullable<Page['layout']>[number]
-type Ctx = { locale: Locale; home?: string; first: boolean }
+type Ctx = { locale: Locale; home?: string; first: boolean; isHome: boolean }
 
 const links = (ctx: Ctx, items: { link: Parameters<typeof resolveLink>[1] }[] | null | undefined) =>
   (items ?? [])
@@ -54,16 +54,23 @@ export async function RenderBlocks({
   blocks,
   locale,
   home,
+  isHome = false,
 }: {
   blocks: Page['layout']
   locale: Locale
   home?: string
+  /** Page d'accueil : seule à afficher « En ce moment » dans son ouverture. */
+  isHome?: boolean
 }) {
   if (!blocks?.length) return null
   return (
     <>
       {blocks.map((block, i) => (
-        <BlockSwitch key={block.id ?? i} block={block} ctx={{ locale, home, first: i === 0 }} />
+        <BlockSwitch
+          key={block.id ?? i}
+          block={block}
+          ctx={{ locale, home, first: i === 0, isHome }}
+        />
       ))}
     </>
   )
@@ -311,7 +318,7 @@ function Hero({ block, ctx }: { block: BlockOf<'hero'>; ctx: Ctx }) {
       <section className="bg-surface-warm">
         <Container className="py-16 sm:py-24">
           <div className="max-w-3xl">
-            {ctx.first && <NowBanner locale={ctx.locale} dark={false} />}
+            {ctx.first && ctx.isHome && <NowBanner locale={ctx.locale} dark={false} />}
             {block.eyebrow && (
               <p className="eyebrow mb-5 text-[0.8125rem] sm:text-sm">{block.eyebrow}</p>
             )}
@@ -325,19 +332,24 @@ function Hero({ block, ctx }: { block: BlockOf<'hero'>; ctx: Ctx }) {
   }
   // Ouverture plein écran : photo, voile sombre, texte en grand posé dessus.
   return (
-    <section className="relative isolate flex min-h-[78svh] items-end overflow-hidden bg-brand-black text-white">
+    <section
+      className={cn(
+        'relative isolate flex items-end overflow-hidden bg-brand-black text-white',
+        ctx.isHome ? 'min-h-[78svh]' : 'min-h-[64svh] sm:min-h-[70svh]',
+      )}
+    >
       <MediaImage
         media={block.image}
         size="hero"
         fill
         priority={ctx.first}
         sizes="100vw"
-        className="-z-20 object-cover"
+        className="-z-20 object-cover object-[center_30%]"
       />
       <div aria-hidden="true" className="photo-scrim absolute inset-0 -z-10" />
       <Container className="pt-32 pb-14 sm:pb-20 lg:pb-24">
         <div className="max-w-3xl">
-          {ctx.first && <NowBanner locale={ctx.locale} dark />}
+          {ctx.first && ctx.isHome && <NowBanner locale={ctx.locale} dark />}
           {block.eyebrow && (
             <p className="eyebrow mb-5 text-[0.8125rem] text-[#e6e6e6] sm:text-sm">
               {block.eyebrow}

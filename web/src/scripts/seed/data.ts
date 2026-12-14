@@ -60,6 +60,101 @@ export const MEDIA = [
       'Path between hospital buildings, with a water tank',
     ),
   },
+  // Illustrations libres de droits (licence Unsplash), une par page interne. Elles illustrent
+  // un thème et ne représentent ni nos bénéficiaires ni nos équipes. Crédits : photos/illustrations/CREDITS.md
+  {
+    key: 'illustration-a-propos',
+    file: 'illustrations/illustration-a-propos.jpg',
+    alt: t(
+      'Illustration : portrait d’une jeune femme souriante',
+      'Illustration: portrait of a smiling young woman',
+    ), // Photo : IKECHUKWU JULIUS UGWU / Unsplash
+  },
+  {
+    key: 'illustration-secteurs',
+    file: 'illustrations/illustration-secteurs.jpg',
+    alt: t(
+      'Illustration : femme souriante dans une bananeraie',
+      'Illustration: smiling woman in a banana grove',
+    ), // Photo : Abenezer Shewaga / Unsplash
+  },
+  {
+    key: 'illustration-sante',
+    file: 'illustrations/illustration-sante.jpg',
+    alt: t(
+      'Illustration : une mère et sa petite fille qui rient ensemble',
+      'Illustration: a mother and her little girl laughing together',
+    ), // Photo : Lena Bauermeister / Unsplash
+  },
+  {
+    key: 'illustration-agriculture',
+    file: 'illustrations/illustration-agriculture.jpg',
+    alt: t(
+      'Illustration : une agricultrice souriante plante, son bébé dans le dos',
+      'Illustration: a smiling farmer planting, her baby on her back',
+    ), // Photo : Annie Spratt / Unsplash
+  },
+  {
+    key: 'illustration-elevage',
+    file: 'illustrations/illustration-elevage.jpg',
+    alt: t(
+      'Illustration : une jeune fille souriante tient une poule dans ses bras',
+      'Illustration: a smiling girl holding a chicken in her arms',
+    ), // Photo : Richard Nyoni / Unsplash
+  },
+  {
+    key: 'illustration-peche',
+    file: 'illustrations/illustration-peche.jpg',
+    alt: t(
+      'Illustration : enfants et pêcheur réparant des filets dans une pirogue',
+      'Illustration: children and a fisherman mending nets in a dugout canoe',
+    ), // Photo : Ato Aikins / Unsplash
+  },
+  {
+    key: 'illustration-intrants',
+    file: 'illustrations/illustration-intrants.jpg',
+    alt: t(
+      'Illustration : une main tenant des granulés d’aliment pour poissons',
+      'Illustration: a hand holding fish feed pellets',
+    ), // Photo : Eyre June Bustamante / Unsplash
+  },
+  {
+    key: 'illustration-realisations',
+    file: 'illustrations/illustration-realisations.jpg',
+    alt: t('Illustration : des femmes qui rient ensemble', 'Illustration: women laughing together'), // Photo : proudlyswazi / Unsplash
+  },
+  {
+    key: 'illustration-actualites',
+    file: 'illustrations/illustration-actualites.jpg',
+    alt: t(
+      'Illustration : une jeune fille applaudit au milieu de sa communauté',
+      'Illustration: a girl clapping among her community',
+    ), // Photo : Annie Spratt / Unsplash
+  },
+  {
+    key: 'illustration-produits',
+    file: 'illustrations/illustration-produits.jpg',
+    alt: t(
+      'Illustration : des pêcheurs souriants montrent leur prise depuis leur bateau',
+      'Illustration: smiling fishermen showing their catch from their boat',
+    ), // Photo : Random Institute / Unsplash
+  },
+  {
+    key: 'illustration-contact',
+    file: 'illustrations/illustration-contact.jpg',
+    alt: t(
+      'Illustration : une femme rit au téléphone',
+      'Illustration: a woman laughing on the phone',
+    ), // Photo : Centre for Ageing Better / Unsplash
+  },
+  {
+    key: 'illustration-nous-soutenir',
+    file: 'illustrations/illustration-nous-soutenir.jpg',
+    alt: t(
+      'Illustration : un groupe d’enfants souriants',
+      'Illustration: a group of smiling children',
+    ), // Photo : Roman Nguyen / Unsplash
+  },
   // Campagne de sensibilisation de Masa (décembre 2026), photos fournies par la fondation.
   {
     key: 'masa-2026-1',
@@ -362,7 +457,7 @@ export const SECTORS: SeedDoc[] = [
       ),
       icon: 'heart-pulse',
       order: 1,
-      coverImage: ref('media', 'hopital-1'),
+      coverImage: ref('media', 'illustration-sante'),
       description: richT(
         [
           [
@@ -528,6 +623,7 @@ export const SECTORS: SeedDoc[] = [
         'Growing fruit, vegetables and staple food crops.',
       ),
       icon: 'sprout',
+      coverImage: ref('media', 'illustration-agriculture'),
       order: 2,
       description: richT(
         [
@@ -573,6 +669,7 @@ export const SECTORS: SeedDoc[] = [
       title: t('Élevage', 'Livestock'),
       tagline: t('Élevage de porcs, de vaches et de moutons.', 'Raising pigs, cattle and sheep.'),
       icon: 'beef',
+      coverImage: ref('media', 'illustration-elevage'),
       order: 3,
       description: richT(
         [['p', 'Élevage de porcs, de vaches et de moutons.']],
@@ -593,6 +690,7 @@ export const SECTORS: SeedDoc[] = [
       title: t('Pêche et pisciculture', 'Fishing and fish farming'),
       tagline: t('Pêche et élevage de poissons.', 'Fishing and raising fish.'),
       icon: 'fish',
+      coverImage: ref('media', 'illustration-peche'),
       order: 4,
       description: richT(
         [['p', 'Pêche et élevage de poissons (pisciculture).']],
@@ -615,6 +713,7 @@ export const SECTORS: SeedDoc[] = [
         'Fish feed from partner brands, plus fish farming equipment and inputs.',
       ),
       icon: 'package',
+      coverImage: ref('media', 'illustration-intrants'),
       order: 5,
       description: richT(
         [
@@ -1034,6 +1133,7 @@ export const PAGES: SeedDoc[] = [
       layout: [
         {
           blockType: 'hero',
+          image: ref('media', 'illustration-contact'),
           eyebrow: t('Contact', 'Contact'),
           title: contactLabel,
           text: t(
@@ -1056,6 +1156,7 @@ export const PAGES: SeedDoc[] = [
       layout: [
         {
           blockType: 'hero',
+          image: ref('media', 'illustration-nous-soutenir'),
           eyebrow: t('Nous soutenir', 'Support us'),
           title: t('Faire un don', 'Make a donation'),
           text: t(
@@ -1107,7 +1208,7 @@ export const PAGES: SeedDoc[] = [
           eyebrow: t('À propos', 'About us'),
           title: t('Fondation Stark Hold Solutions', 'Fondation Stark Hold Solutions'),
           text: vocation,
-          image: ref('media', 'hopital-3'),
+          image: ref('media', 'illustration-a-propos'),
         },
         {
           blockType: 'content',
@@ -1467,6 +1568,10 @@ export const SITE_SETTINGS = {
   contactPage: ref('pages', 'contact'),
   donatePage: ref('pages', 'nous-soutenir'),
   privacyPage: ref('pages', 'confidentialite'),
+  sectorsHeader: ref('media', 'illustration-secteurs'),
+  projectsHeader: ref('media', 'illustration-realisations'),
+  postsHeader: ref('media', 'illustration-actualites'),
+  productsHeader: ref('media', 'illustration-produits'),
   interventionZones: [
     'kwango',
     'kwilu',

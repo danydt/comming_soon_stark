@@ -7,7 +7,7 @@ import { PageHeader } from '@/components/site/PageHeader'
 import { ButtonLinks, Container } from '@/components/site/primitives'
 import { SiteShell } from '@/components/site/SiteShell'
 import { getPathname } from '@/i18n/navigation'
-import { listProducts } from '@/lib/content'
+import { getSettings, listProducts } from '@/lib/content'
 import { contactLink, initLocale, pageMetadata, staticAlternates } from '@/lib/page'
 import type { Brand, Product } from '@/payload-types'
 
@@ -65,10 +65,11 @@ export default async function ProductsPage({ params, searchParams }: Props) {
   }
 
   const alternates = staticAlternates('/produits')
+  const headerImage = (await getSettings(locale)).productsHeader
   return (
     <SiteShell locale={locale} alternates={alternates} currentPath={alternates[locale]}>
-      <PageHeader title={t('title')} intro={t('intro')}>
-        <ButtonLinks className="mt-8" links={[contact]} />
+      <PageHeader title={t('title')} intro={t('intro')} image={headerImage}>
+        <ButtonLinks className="mt-8" links={[contact]} dark={Boolean(headerImage)} />
       </PageHeader>
       <Container className="py-16 sm:py-24">
         {(categories.length > 1 || brands.length > 1) && (

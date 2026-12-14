@@ -28,7 +28,7 @@ export default async function HomePage({ params }: Props) {
   if (!page) notFound()
   return (
     <SiteShell locale={locale} alternates={staticAlternates('/')} currentPath={`/${locale}`}>
-      <RenderBlocks blocks={page.layout} locale={locale} home={page.slug} />
+      <RenderBlocks blocks={page.layout} locale={locale} home={page.slug} isHome />
     </SiteShell>
   )
 }

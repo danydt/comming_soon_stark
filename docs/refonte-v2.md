@@ -41,7 +41,7 @@ Règle : une image libre **illustre un secteur**, elle ne représente jamais nos
 - **Campagne de Masa** (01–12/12/2026) : réalisation et actualité créées et publiées **depuis l'admin** avec un compte Éditeur (test du circuit de publication), puis reprises dans le seed pour survivre à la remise à zéro. Photos : `photos/masa-2026-1.jpeg` à `-7` (photos brutes de la séance ; les affiches WhatsApp à bandeau ne sont pas utilisées). Les 4 vidéos WhatsApp ne sont pas publiées (16 à 20 Mo, au-delà de la limite d'envoi de 4,5 Mo de Vercel).
 - Captures : `actualite-masa-*.png`, `realisation-masa-*.png`, `accueil-*.png`.
 
-## En cours : intros photo des pages internes (branche `feat/intros-photo`, 10/12/2026)
+## Intros photo des pages internes (branche `feat/intros-photo`, 10–14/12/2026, D46) — fait
 
 Demande du client : plus de simples bandeaux beiges en tête des pages internes. On veut de l'immersion : des visages qui sourient, la vie, l'espoir, comme les portraits du site de la Fistula Foundation (portraits serrés, une personne, regard ou sourire, lumière chaude, style documentaire ; on reprend l'esprit, jamais leurs images).
 
@@ -57,3 +57,5 @@ Prochaines étapes :
 4. `NowBanner` limité à la page d'accueil.
 5. En attendant les photos libres : photos de Masa où les relais sourient (`masa-2026-2`, `-4`, `-5`).
 6. Tests, captures mobile et ordinateur, commit, puis validation du client.
+
+**État au 14/12/2026** : étapes 1 à 5 faites (12 illustrations Unsplash au lieu des photos de Masa en attendant ; sélection : `docs/captures/refonte-v2/selection-photos-intros.jpg`, crédits : `photos/illustrations/CREDITS.md`).
