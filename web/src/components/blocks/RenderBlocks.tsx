@@ -1,3 +1,5 @@
+import { ArrowRight } from 'lucide-react'
+import NextLink from 'next/link'
 import { getTranslations } from 'next-intl/server'
 
 import {
@@ -32,12 +34,12 @@ import {
   listSectors,
   listTeam,
 } from '@/lib/content'
-import { resolveLink, type ResolvedLink } from '@/lib/links'
+import { hrefFor, resolveLink, type ResolvedLink } from '@/lib/links'
 import { cn } from '@/lib/utils'
 import type { Page, Project, Sector } from '@/payload-types'
 
 type Block = NonNullable<Page['layout']>[number]
-type Ctx = { locale: Locale; home?: string; first: boolean }
+type Ctx = { locale: Locale; home?: string; first: boolean; isHome: boolean }
 
 const links = (ctx: Ctx, items: { link: Parameters<typeof resolveLink>[1] }[] | null | undefined) =>
   (items ?? [])
@@ -52,16 +54,23 @@ export async function RenderBlocks({
   blocks,
   locale,
   home,
+  isHome = false,
 }: {
   blocks: Page['layout']
   locale: Locale
   home?: string
+  /** Page d'accueil : seule à afficher « En ce moment » dans son ouverture. */
+  isHome?: boolean
 }) {
   if (!blocks?.length) return null
   return (
     <>
       {blocks.map((block, i) => (
-        <BlockSwitch key={block.id ?? i} block={block} ctx={{ locale, home, first: i === 0 }} />
+        <BlockSwitch
+          key={block.id ?? i}
+          block={block}
+          ctx={{ locale, home, first: i === 0, isHome }}
+        />
       ))}
     </>
   )
@@ -83,9 +92,16 @@ async function BlockSwitch({ block, ctx }: { block: Block; ctx: Ctx }) {
     case 'keyFigures':
       return (
         <Section tone="warm">
-          <SectionHeading eyebrow={block.eyebrow} title={block.heading} intro={block.intro} />
+          <SectionHeading
+            center
+            eyebrow={block.eyebrow}
+            title={block.heading}
+            intro={block.intro}
+          />
           <FiguresGrid items={block.items ?? []} />
-          {block.source && <p className="mt-8 text-sm text-text-muted">{block.source}</p>}
+          {block.source && (
+            <p className="mt-10 text-center text-sm text-text-muted">{block.source}</p>
+          )}
         </Section>
       )
     case 'sectorsGrid':
@@ -142,20 +158,39 @@ async function BlockSwitch({ block, ctx }: { block: Block; ctx: Ctx }) {
       )
     case 'cta': {
       const dark = block.tone === 'dark'
+      const ctaLinks = links(ctx, block.links)
+      // Appel à l'action : grand encadré arrondi (détaché du pied de page sombre),
+      // texte en grand ; boutons à droite s'il y en a plusieurs, sinon sous le texte.
+      const several = ctaLinks.length > 1
       return (
-        <Section tone={dark ? 'dark' : 'warm'}>
-          <div className="max-w-3xl">
-            {block.heading && (
-              <h2 className="text-[clamp(1.5rem,4.4vw,2.25rem)]">{block.heading}</h2>
-            )}
-            {block.text && (
-              <p className={cn('mt-4 text-[1.0625rem]', dark ? 'text-[#e6e6e6]' : 'text-[#333]')}>
-                {block.text}
-              </p>
-            )}
-            <ButtonLinks links={links(ctx, block.links)} dark={dark} className="mt-8" />
-          </div>
-        </Section>
+        <section className="py-16 sm:py-24">
+          <Container>
+            <div
+              className={cn(
+                'reveal grid items-center gap-10 rounded-[calc(var(--radius-card)*2)] px-6 py-12 sm:px-12 sm:py-16 lg:px-16',
+                dark ? 'bg-brand-black text-white' : 'bg-surface-warm',
+                several && 'lg:grid-cols-[1.4fr_1fr] lg:gap-16',
+              )}
+            >
+              <div className="max-w-3xl">
+                {block.heading && <h2 className="headline">{block.heading}</h2>}
+                {block.text && (
+                  <p className={cn('lede mt-6', dark ? 'text-[#e6e6e6]' : 'text-[#333]')}>
+                    {block.text}
+                  </p>
+                )}
+                {!several && <ButtonLinks links={ctaLinks} dark={dark} className="mt-10" />}
+              </div>
+              {several && (
+                <ButtonLinks
+                  links={ctaLinks}
+                  dark={dark}
+                  className="flex-col [&>*]:w-full [&>*]:justify-center"
+                />
+              )}
+            </div>
+          </Container>
+        </section>
       )
     }
     case 'faq':
@@ -244,39 +279,86 @@ async function BlockSwitch({ block, ctx }: { block: Block; ctx: Ctx }) {
 
 type BlockOf<T extends Block['blockType']> = Extract<Block, { blockType: T }>
 
-function Hero({ block, ctx }: { block: BlockOf<'hero'>; ctx: Ctx }) {
-  const hasImage = block.image && typeof block.image === 'object'
-  const Title = ctx.first ? 'h1' : 'h2'
+/** Une actualité de moins de 90 jours est signalée dans l'ouverture (« En ce moment »). */
+const NOW_WINDOW_MS = 90 * 24 * 60 * 60 * 1000
+const isRecent = (iso: string) => Date.now() - new Date(iso).getTime() <= NOW_WINDOW_MS
+
+async function NowBanner({ locale, dark }: { locale: Locale; dark: boolean }) {
+  const { docs } = await listPosts(locale, 1, 1)
+  const post = docs[0]
+  if (!post || !isRecent(post.publishedAt)) return null
+  const t = await getTranslations({ locale, namespace: 'posts' })
   return (
-    <section className="relative overflow-hidden bg-surface-warm">
-      <Container
-        className={cn(
-          'grid items-center gap-10 py-12 sm:py-16',
-          hasImage && 'lg:grid-cols-[1.05fr_1fr] lg:py-20',
-        )}
-      >
-        <div className="max-w-2xl">
-          {block.eyebrow && (
-            <p className="eyebrow mb-4 text-[0.8125rem] sm:text-sm">{block.eyebrow}</p>
-          )}
-          <Title className="text-[clamp(2rem,7vw,3.5rem)] tracking-[-0.015em]">{block.title}</Title>
-          {block.text && (
-            <p className="mt-6 text-[1.0625rem] text-pretty text-[#333] sm:text-lg">{block.text}</p>
-          )}
-          <ButtonLinks links={links(ctx, block.links)} className="mt-8" />
-        </div>
-        {hasImage && (
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-card)] bg-line">
-            <MediaImage
-              media={block.image}
-              size="hero"
-              fill
-              priority={ctx.first}
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover"
-            />
+    <NextLink
+      href={hrefFor(locale, 'posts', post.slug)}
+      className={cn(
+        'group mb-8 inline-flex max-w-full items-center gap-3 rounded-full py-1.5 pr-4 pl-1.5 text-sm backdrop-blur-sm transition-colors',
+        dark
+          ? 'bg-white/15 text-white hover:bg-white/25'
+          : 'border border-line bg-surface text-brand-black hover:border-brand-red',
+      )}
+    >
+      <span className="shrink-0 rounded-full bg-brand-red px-3 py-1 text-xs font-semibold text-white">
+        {t('now')}
+      </span>
+      <span className="truncate font-semibold">{post.title}</span>
+      <ArrowRight
+        aria-hidden="true"
+        className="size-4 shrink-0 transition-transform group-hover:translate-x-0.5"
+      />
+    </NextLink>
+  )
+}
+
+function Hero({ block, ctx }: { block: BlockOf<'hero'>; ctx: Ctx }) {
+  const hasImage = Boolean(block.image && typeof block.image === 'object')
+  const Title = ctx.first ? 'h1' : 'h2'
+  if (!hasImage) {
+    return (
+      <section className="bg-surface-warm">
+        <Container className="py-16 sm:py-24">
+          <div className="max-w-3xl">
+            {ctx.first && ctx.isHome && <NowBanner locale={ctx.locale} dark={false} />}
+            {block.eyebrow && (
+              <p className="eyebrow mb-5 text-[0.8125rem] sm:text-sm">{block.eyebrow}</p>
+            )}
+            <Title className="display">{block.title}</Title>
+            {block.text && <p className="lede mt-6 text-[#333]">{block.text}</p>}
+            <ButtonLinks links={links(ctx, block.links)} className="mt-10" />
           </div>
-        )}
+        </Container>
+      </section>
+    )
+  }
+  // Ouverture plein écran : photo, voile sombre, texte en grand posé dessus.
+  return (
+    <section
+      className={cn(
+        'relative isolate flex items-end overflow-hidden bg-brand-black text-white',
+        ctx.isHome ? 'min-h-[78svh]' : 'min-h-[64svh] sm:min-h-[70svh]',
+      )}
+    >
+      <MediaImage
+        media={block.image}
+        size="hero"
+        fill
+        priority={ctx.first}
+        sizes="100vw"
+        className="-z-20 object-cover object-[center_30%]"
+      />
+      <div aria-hidden="true" className="photo-scrim absolute inset-0 -z-10" />
+      <Container className="pt-32 pb-14 sm:pb-20 lg:pb-24">
+        <div className="max-w-3xl">
+          {ctx.first && ctx.isHome && <NowBanner locale={ctx.locale} dark />}
+          {block.eyebrow && (
+            <p className="eyebrow mb-5 text-[0.8125rem] text-[#e6e6e6] sm:text-sm">
+              {block.eyebrow}
+            </p>
+          )}
+          <Title className="display">{block.title}</Title>
+          {block.text && <p className="lede mt-6 max-w-2xl text-[#f2f2f2]">{block.text}</p>}
+          <ButtonLinks links={links(ctx, block.links)} dark className="mt-10" />
+        </div>
       </Container>
     </section>
   )
@@ -293,9 +375,13 @@ async function SectorsGrid({ block, ctx }: { block: BlockOf<'sectorsGrid'>; ctx:
     <Section>
       <SectionHeading eyebrow={block.eyebrow} title={block.heading} intro={block.intro} />
       <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {sectors.map((s) => (
-          <li key={s.id}>
-            <SectorCard sector={s} locale={ctx.locale} />
+        {sectors.map((s, i) => (
+          // Nombre de secteurs non multiple de 3 : le premier s'étire pour remplir la grille.
+          <li
+            key={s.id}
+            className={cn('reveal', i === 0 && sectors.length % 3 === 2 && 'lg:col-span-2')}
+          >
+            <SectorCard sector={s} locale={ctx.locale} wide={i === 0 && sectors.length % 3 === 2} />
           </li>
         ))}
       </ul>
@@ -316,7 +402,7 @@ async function ProjectsGrid({ block, ctx }: { block: BlockOf<'projectsGrid'>; ct
       <SectionHeading eyebrow={block.eyebrow} title={block.heading} intro={block.intro} />
       <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {projects.map((p) => (
-          <li key={p.id}>
+          <li key={p.id} className="reveal">
             <ProjectCard project={p} locale={ctx.locale} />
           </li>
         ))}
@@ -344,10 +430,18 @@ async function LatestPosts({ block, ctx }: { block: BlockOf<'latestPosts'>; ctx:
   return (
     <Section>
       <SectionHeading eyebrow={block.eyebrow} title={block.heading ?? t('latest')} />
-      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {docs.map((p) => (
-          <li key={p.id}>
-            <PostCard post={p} locale={ctx.locale} />
+      {/* La plus récente en grand, les suivantes dessous : l'œil va d'abord à la dernière activité. */}
+      <ul className="grid gap-5 sm:grid-cols-2">
+        {docs.map((p, i) => (
+          <li
+            key={p.id}
+            // La première occupe toute la largeur ; la dernière aussi si elle resterait seule.
+            className={cn(
+              'reveal',
+              (i === 0 || (i === docs.length - 1 && docs.length % 2 === 0)) && 'sm:col-span-2',
+            )}
+          >
+            <PostCard post={p} locale={ctx.locale} featured={i === 0} />
           </li>
         ))}
       </ul>

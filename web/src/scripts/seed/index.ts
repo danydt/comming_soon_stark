@@ -17,6 +17,7 @@ import {
   MEDIA,
   PAGES,
   PARTNERS,
+  POSTS,
   PRODUCTS,
   PROJECTS,
   SECTORS,
@@ -126,7 +127,7 @@ const isOnline = (url: string) =>
 
 async function seedMedia(payload: Payload, counts: Counts) {
   for (const m of MEDIA) {
-    const filename = m.file.replace(/\.[a-z]+$/i, '.webp')
+    const filename = path.basename(m.file).replace(/\.[a-z]+$/i, '.webp')
     const found = await payload.find({
       collection: 'media',
       where: { filename: { equals: filename } },
@@ -157,7 +158,15 @@ async function seedMedia(payload: Payload, counts: Counts) {
       })
       id = created.id
       counts.created++
-      if (created.url && !(await isOnline(created.url)))
+      // Le fichier met parfois quelques secondes à être servi après l'envoi.
+      const online = async (url: string) => {
+        for (let k = 0; k < 6; k++) {
+          if (await isOnline(url)) return true
+          await new Promise((r) => setTimeout(r, 5000))
+        }
+        return false
+      }
+      if (created.url && !(await online(created.url)))
         throw new Error(`Média ${filename} : le fichier n'est pas accessible après l'envoi.`)
     } else {
       await payload.update({
@@ -222,6 +231,7 @@ async function main() {
     ['team', TEAM],
     ['sectors', SECTORS],
     ['projects', PROJECTS],
+    ['posts', POSTS],
     ['brands', BRANDS],
     ['products', PRODUCTS],
     ['pages', PAGES],

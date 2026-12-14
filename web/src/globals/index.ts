@@ -168,6 +168,22 @@ export const SiteSettings: GlobalConfig = {
           ],
         },
         {
+          label: 'En-têtes des pages',
+          description:
+            'Photo affichée en grand en tête des pages de liste. Privilégier un visage, une scène de vie. Sans photo, un bandeau clair s’affiche.',
+          fields: [
+            { name: 'sectorsHeader', label: 'Nos secteurs', type: 'upload', relationTo: 'media' },
+            {
+              name: 'projectsHeader',
+              label: 'Nos réalisations',
+              type: 'upload',
+              relationTo: 'media',
+            },
+            { name: 'postsHeader', label: 'Actualités', type: 'upload', relationTo: 'media' },
+            { name: 'productsHeader', label: 'Produits', type: 'upload', relationTo: 'media' },
+          ],
+        },
+        {
           label: 'Réseaux sociaux',
           description: 'Laisser vide tant que le compte n’existe pas : le lien ne s’affichera pas.',
           fields: [

@@ -73,16 +73,16 @@ export default async function PostPage({ params }: Props) {
         ]}
       />
       <article>
-        <Container className="max-w-3xl pt-6 pb-16">
+        <Container className="max-w-3xl pt-8 pb-20">
           <p className="eyebrow mb-3 text-[0.8125rem]">
             {t(`categories.${post.category}`)} ·{' '}
             <time dateTime={post.publishedAt}>{formatDate(locale, post.publishedAt)}</time>
           </p>
-          <h1 className="text-[clamp(1.875rem,6vw,2.75rem)] tracking-[-0.01em]">{post.title}</h1>
+          <h1 className="headline text-[clamp(2rem,5.5vw,3.5rem)]">{post.title}</h1>
           {post.author && (
             <p className="mt-3 text-text-muted">{t('by', { author: post.author })}</p>
           )}
-          <p className="mt-6 text-lg text-[#333]">{post.excerpt}</p>
+          <p className="lede mt-6 text-[#333]">{post.excerpt}</p>
           {post.coverImage && typeof post.coverImage === 'object' && (
             <div className="relative mt-8 aspect-[16/10] overflow-hidden rounded-[var(--radius-card)] bg-surface-warm">
               <MediaImage

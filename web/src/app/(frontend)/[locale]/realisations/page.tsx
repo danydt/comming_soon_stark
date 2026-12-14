@@ -7,7 +7,7 @@ import { PageHeader } from '@/components/site/PageHeader'
 import { Container } from '@/components/site/primitives'
 import { SiteShell } from '@/components/site/SiteShell'
 import { getPathname } from '@/i18n/navigation'
-import { listProjects, listSectors } from '@/lib/content'
+import { getSettings, listProjects, listSectors } from '@/lib/content'
 import { initLocale, pageMetadata, staticAlternates } from '@/lib/page'
 import { PROVINCES } from '@/lib/provinces'
 
@@ -61,10 +61,11 @@ export default async function ProjectsPage({ params, searchParams }: Props) {
   )
 
   const alternates = staticAlternates('/realisations')
+  const headerImage = (await getSettings(locale)).projectsHeader
   return (
     <SiteShell locale={locale} alternates={alternates} currentPath={alternates[locale]}>
-      <PageHeader title={t('title')} intro={t('intro')} />
-      <Container className="py-12 sm:py-16">
+      <PageHeader title={t('title')} intro={t('intro')} image={headerImage} />
+      <Container className="py-16 sm:py-24">
         {all.length > 0 && (
           <div role="group" aria-label={tc('filters')} className="mb-10 space-y-6">
             {usedSectors.length > 1 && (

@@ -6,7 +6,7 @@ import { EmptyState } from '@/components/site/nav'
 import { PageHeader } from '@/components/site/PageHeader'
 import { Container } from '@/components/site/primitives'
 import { SiteShell } from '@/components/site/SiteShell'
-import { listSectors } from '@/lib/content'
+import { getSettings, listSectors } from '@/lib/content'
 import { initLocale, pageMetadata, staticAlternates } from '@/lib/page'
 
 type Props = { params: Promise<{ locale: string }> }
@@ -29,17 +29,22 @@ export default async function SectorsPage({ params }: Props) {
     listSectors(locale),
   ])
   const alternates = staticAlternates('/secteurs')
+  const headerImage = (await getSettings(locale)).sectorsHeader
   return (
     <SiteShell locale={locale} alternates={alternates} currentPath={alternates[locale]}>
-      <PageHeader title={t('title')} intro={t('intro')} />
-      <Container className="py-12 sm:py-16">
+      <PageHeader title={t('title')} intro={t('intro')} image={headerImage} />
+      <Container className="py-16 sm:py-24">
         {sectors.length ? (
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {sectors.map((s) => (
-              <li key={s.id}>
-                <SectorCard sector={s} locale={locale} />
-              </li>
-            ))}
+            {sectors.map((s, i) => {
+              // Nombre de secteurs non multiple de 3 : le premier s'étire pour remplir la grille.
+              const wide = i === 0 && sectors.length % 3 === 2
+              return (
+                <li key={s.id} className={wide ? 'reveal lg:col-span-2' : 'reveal'}>
+                  <SectorCard sector={s} locale={locale} wide={wide} />
+                </li>
+              )
+            })}
           </ul>
         ) : (
           <EmptyState>{t('empty')}</EmptyState>

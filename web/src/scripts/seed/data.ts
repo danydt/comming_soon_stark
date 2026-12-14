@@ -60,7 +60,207 @@ export const MEDIA = [
       'Path between hospital buildings, with a water tank',
     ),
   },
+  // Illustrations libres de droits (licence Unsplash), une par page interne. Elles illustrent
+  // un thème et ne représentent ni nos bénéficiaires ni nos équipes. Crédits : photos/illustrations/CREDITS.md
+  {
+    key: 'illustration-a-propos',
+    file: 'illustrations/illustration-a-propos.jpg',
+    alt: t(
+      'Illustration : portrait d’une jeune femme souriante',
+      'Illustration: portrait of a smiling young woman',
+    ), // Photo : IKECHUKWU JULIUS UGWU / Unsplash
+  },
+  {
+    key: 'illustration-secteurs',
+    file: 'illustrations/illustration-secteurs.jpg',
+    alt: t(
+      'Illustration : femme souriante dans une bananeraie',
+      'Illustration: smiling woman in a banana grove',
+    ), // Photo : Abenezer Shewaga / Unsplash
+  },
+  {
+    key: 'illustration-sante',
+    file: 'illustrations/illustration-sante.jpg',
+    alt: t(
+      'Illustration : une mère et sa petite fille qui rient ensemble',
+      'Illustration: a mother and her little girl laughing together',
+    ), // Photo : Lena Bauermeister / Unsplash
+  },
+  {
+    key: 'illustration-agriculture',
+    file: 'illustrations/illustration-agriculture.jpg',
+    alt: t(
+      'Illustration : une agricultrice souriante plante, son bébé dans le dos',
+      'Illustration: a smiling farmer planting, her baby on her back',
+    ), // Photo : Annie Spratt / Unsplash
+  },
+  {
+    key: 'illustration-elevage',
+    file: 'illustrations/illustration-elevage.jpg',
+    alt: t(
+      'Illustration : une jeune fille souriante tient une poule dans ses bras',
+      'Illustration: a smiling girl holding a chicken in her arms',
+    ), // Photo : Richard Nyoni / Unsplash
+  },
+  {
+    key: 'illustration-peche',
+    file: 'illustrations/illustration-peche.jpg',
+    alt: t(
+      'Illustration : enfants et pêcheur réparant des filets dans une pirogue',
+      'Illustration: children and a fisherman mending nets in a dugout canoe',
+    ), // Photo : Ato Aikins / Unsplash
+  },
+  {
+    key: 'illustration-intrants',
+    file: 'illustrations/illustration-intrants.jpg',
+    alt: t(
+      'Illustration : une main tenant des granulés d’aliment pour poissons',
+      'Illustration: a hand holding fish feed pellets',
+    ), // Photo : Eyre June Bustamante / Unsplash
+  },
+  {
+    key: 'illustration-realisations',
+    file: 'illustrations/illustration-realisations.jpg',
+    alt: t('Illustration : des femmes qui rient ensemble', 'Illustration: women laughing together'), // Photo : proudlyswazi / Unsplash
+  },
+  {
+    key: 'illustration-actualites',
+    file: 'illustrations/illustration-actualites.jpg',
+    alt: t(
+      'Illustration : une jeune fille applaudit au milieu de sa communauté',
+      'Illustration: a girl clapping among her community',
+    ), // Photo : Annie Spratt / Unsplash
+  },
+  {
+    key: 'illustration-produits',
+    file: 'illustrations/illustration-produits.jpg',
+    alt: t(
+      'Illustration : des pêcheurs souriants montrent leur prise depuis leur bateau',
+      'Illustration: smiling fishermen showing their catch from their boat',
+    ), // Photo : Random Institute / Unsplash
+  },
+  {
+    key: 'illustration-contact',
+    file: 'illustrations/illustration-contact.jpg',
+    alt: t(
+      'Illustration : une femme rit au téléphone',
+      'Illustration: a woman laughing on the phone',
+    ), // Photo : Centre for Ageing Better / Unsplash
+  },
+  {
+    key: 'illustration-nous-soutenir',
+    file: 'illustrations/illustration-nous-soutenir.jpg',
+    alt: t(
+      'Illustration : un groupe d’enfants souriants',
+      'Illustration: a group of smiling children',
+    ), // Photo : Roman Nguyen / Unsplash
+  },
+  // Campagne de sensibilisation de Masa (décembre 2026), photos fournies par la fondation.
+  {
+    key: 'masa-2026-1',
+    file: 'masa-2026-1.jpeg',
+    alt: t(
+      'Relais communautaires et équipe de la fondation devant le Bureau central de la zone de santé de Masa',
+      'Community health workers and the foundation’s team in front of the Masa health zone central office',
+    ),
+  },
+  {
+    key: 'masa-2026-2',
+    file: 'masa-2026-2.jpeg',
+    alt: t(
+      'Photo de groupe des relais communautaires en t-shirts de la campagne, dans la salle de réunion',
+      'Group photo of the community health workers in campaign T-shirts, in the meeting room',
+    ),
+  },
+  {
+    key: 'masa-2026-3',
+    file: 'masa-2026-3.jpeg',
+    alt: t(
+      'Participants au briefing devant le Bureau central de la zone de santé de Masa',
+      'Briefing participants in front of the Masa health zone central office',
+    ),
+  },
+  {
+    key: 'masa-2026-4',
+    file: 'masa-2026-4.jpeg',
+    alt: t(
+      'Relais communautaires portant le t-shirt « Brisons le silence, protégeons nos mamans »',
+      'Community health workers wearing the “Break the silence, protect our mothers” T-shirt',
+    ),
+  },
+  {
+    key: 'masa-2026-5',
+    file: 'masa-2026-5.jpeg',
+    alt: t(
+      'Relais communautaires souriantes pendant la séance de briefing',
+      'Smiling community health workers during the briefing session',
+    ),
+  },
+  {
+    key: 'masa-2026-6',
+    file: 'masa-2026-6.jpeg',
+    alt: t(
+      'Équipe de la fondation et relais communautaires réunis dans la salle de briefing',
+      'The foundation’s team and community health workers together in the briefing room',
+    ),
+  },
+  {
+    key: 'masa-2026-7',
+    file: 'masa-2026-7.jpeg',
+    alt: t(
+      'Membres de l’équipe de la fondation en t-shirts bleus de la campagne',
+      'Members of the foundation’s team in blue campaign T-shirts',
+    ),
+  },
 ] as const
+
+/* ------------------------------------------------------------ Actualités */
+
+export const POSTS: SeedDoc[] = [
+  {
+    key: 'briefing-masa-2026',
+    status: 'published',
+    slug: t('briefing-relais-communautaires-masa', 'masa-community-health-workers-briefing'),
+    data: {
+      title: t(
+        'Masa : briefing des relais communautaires pour la campagne contre les fistules obstétricales',
+        'Masa: community health workers briefed for the obstetric fistula campaign',
+      ),
+      excerpt: t(
+        'Les relais communautaires des 14 aires de santé de la zone de santé de Masa ont été réunis pour la campagne de sensibilisation sur la prise en charge gratuite des fistules obstétricales, du 1er au 12 décembre 2026.',
+        'Community health workers from the 14 health areas of the Masa health zone were brought together for the awareness campaign on free obstetric fistula care, running from 1 to 12 December 2026.',
+      ),
+      content: richT(
+        [
+          [
+            'p',
+            'Du 1er au 12 décembre 2026, la Fondation Stark Hold Solutions et la Fistula Foundation mènent à l’Hôpital général de référence de Masa une campagne de sensibilisation sur la prise en charge gratuite des femmes souffrant de fistule obstétricale ou de déchirure du périnée.',
+          ],
+          [
+            'p',
+            'Une séance de briefing a réuni les relais communautaires venus des 14 aires de santé de la zone de santé de Masa, au Bureau central de la zone de santé, à Kasangulu (Kongo Central). Les relais portent dans leurs communautés le message de la campagne : « Brisons le silence, protégeons nos mamans ».',
+          ],
+          ['p', 'La campagne est décrite dans nos réalisations, secteur Santé.'],
+        ],
+        [
+          [
+            'p',
+            'From 1 to 12 December 2026, Fondation Stark Hold Solutions and the Fistula Foundation are running an awareness campaign at Masa General Referral Hospital on free care for women living with obstetric fistula or perineal tears.',
+          ],
+          [
+            'p',
+            'A briefing session brought together community health workers from the 14 health areas of the Masa health zone, at the health zone’s central office in Kasangulu (Kongo Central). They carry the campaign’s message to their communities: “Break the silence, protect our mothers”.',
+          ],
+          ['p', 'The campaign is described in our work, under the Health sector.'],
+        ],
+      ),
+      coverImage: ref('media', 'masa-2026-2'),
+      category: 'field',
+      publishedAt: '2026-12-10T08:00:00.000Z',
+      sectors: [ref('sectors', 'sante')],
+    },
+  },
+]
 
 /* ------------------------------------------------------------ Partenaires */
 
@@ -95,21 +295,19 @@ export const PARTNERS: SeedDoc[] = [
     slug: t('ime-kimpese', 'ime-kimpese'),
     data: { name: 'IME Kimpese', type: 'hospital', order: 5 },
   },
-  // Non publiés : partenariat en négociation, ou liés à des réalisations hors périmètre v1.
+  // Publiable depuis le 10/12/2026 (accord confirmé par le client) ; montants non publiés.
   {
     key: 'fistula-foundation',
-    status: 'draft',
+    status: 'published',
     slug: t('fistula-foundation', 'fistula-foundation'),
     data: {
       name: 'Fistula Foundation',
       type: 'funder',
       order: 20,
-      description: t(
-        'Partenariat en négociation : ne pas publier.',
-        'Partnership under negotiation: do not publish.',
-      ),
+      description: t('', ''),
     },
   },
+  // Non publiés : liés à des réalisations hors périmètre v1.
   {
     key: 'bad',
     status: 'draft',
@@ -259,7 +457,7 @@ export const SECTORS: SeedDoc[] = [
       ),
       icon: 'heart-pulse',
       order: 1,
-      coverImage: ref('media', 'hopital-1'),
+      coverImage: ref('media', 'illustration-sante'),
       description: richT(
         [
           [
@@ -425,6 +623,7 @@ export const SECTORS: SeedDoc[] = [
         'Growing fruit, vegetables and staple food crops.',
       ),
       icon: 'sprout',
+      coverImage: ref('media', 'illustration-agriculture'),
       order: 2,
       description: richT(
         [
@@ -470,6 +669,7 @@ export const SECTORS: SeedDoc[] = [
       title: t('Élevage', 'Livestock'),
       tagline: t('Élevage de porcs, de vaches et de moutons.', 'Raising pigs, cattle and sheep.'),
       icon: 'beef',
+      coverImage: ref('media', 'illustration-elevage'),
       order: 3,
       description: richT(
         [['p', 'Élevage de porcs, de vaches et de moutons.']],
@@ -490,6 +690,7 @@ export const SECTORS: SeedDoc[] = [
       title: t('Pêche et pisciculture', 'Fishing and fish farming'),
       tagline: t('Pêche et élevage de poissons.', 'Fishing and raising fish.'),
       icon: 'fish',
+      coverImage: ref('media', 'illustration-peche'),
       order: 4,
       description: richT(
         [['p', 'Pêche et élevage de poissons (pisciculture).']],
@@ -512,6 +713,7 @@ export const SECTORS: SeedDoc[] = [
         'Fish feed from partner brands, plus fish farming equipment and inputs.',
       ),
       icon: 'package',
+      coverImage: ref('media', 'illustration-intrants'),
       order: 5,
       description: richT(
         [
@@ -675,25 +877,55 @@ export const PROJECTS: SeedDoc[] = [
       coverImage: ref('media', 'hopital-1'),
     },
   },
-  // Non publiés.
+  // Réalisation n°12 du contenu source : campagne de Masa (décembre 2026), avec la Fistula Foundation.
   {
     key: 'fistula-foundation',
-    status: 'draft',
-    slug: t('fistules-fistula-foundation', 'fistula-fistula-foundation'),
+    status: 'published',
+    slug: t('campagne-fistules-hgr-masa', 'fistula-awareness-campaign-masa'),
     data: {
       title: t(
-        'Prise en charge des fistules — Fistula Foundation',
-        'Fistula care — Fistula Foundation',
+        'Campagne de sensibilisation sur les fistules obstétricales — HGR Masa',
+        'Obstetric fistula awareness campaign — Masa General Referral Hospital',
       ),
       summary: t(
-        'Partenariat en négociation : ne pas publier.',
-        'Partnership under negotiation: do not publish.',
+        'Du 1er au 12 décembre 2026, campagne de sensibilisation sur la prise en charge gratuite des femmes souffrant de fistule obstétricale ou de déchirure du périnée à l’Hôpital général de référence de Masa (Kasangulu), avec la Fistula Foundation.',
+        'From 1 to 12 December 2026, an awareness campaign on free care for women living with obstetric fistula or perineal tears at Masa General Referral Hospital (Kasangulu), with the Fistula Foundation.',
       ),
-      location: '[À FOURNIR : lieu]',
+      description: richT(
+        [
+          [
+            'p',
+            'Organisée avec la Fistula Foundation, la campagne fait connaître la prise en charge gratuite des femmes souffrant de fistule obstétricale ou de déchirure du périnée à l’Hôpital général de référence de Masa, du 1er au 12 décembre 2026.',
+          ],
+          [
+            'p',
+            'Une séance de briefing a réuni les relais communautaires des 14 aires de santé de la zone de santé de Masa, au Bureau central de la zone de santé (Kasangulu, Kongo Central). Message de la campagne : « Brisons le silence, protégeons nos mamans ».',
+          ],
+          ['p', '[À FOURNIR : bilan de la campagne (femmes identifiées, orientées et opérées)]'],
+        ],
+        [
+          [
+            'p',
+            'Run with the Fistula Foundation, the campaign raises awareness of free care for women living with obstetric fistula or perineal tears at Masa General Referral Hospital, from 1 to 12 December 2026.',
+          ],
+          [
+            'p',
+            'A briefing session brought together community health workers from the 14 health areas of the Masa health zone, at the health zone’s central office (Kasangulu, Kongo Central). The campaign’s message: “Break the silence, protect our mothers”.',
+          ],
+          ['p', '[TO BE PROVIDED: campaign results (women identified, referred and operated on)]'],
+        ],
+      ),
+      location: 'HGR Masa (Kasangulu)',
+      provinces: ['kongo-central'],
       sector: health,
       funders: [ref('partners', 'fistula-foundation')],
+      partners: [ref('partners', 'massa')],
+      period: { start: 2026, end: 2026 },
+      coverImage: ref('media', 'masa-2026-1'),
+      gallery: [2, 3, 4, 5, 6, 7].map((n) => ({ image: ref('media', `masa-2026-${n}`) })),
     },
   },
+  // Non publiés.
   {
     key: 'boma-tshela',
     status: 'draft',
@@ -901,6 +1133,7 @@ export const PAGES: SeedDoc[] = [
       layout: [
         {
           blockType: 'hero',
+          image: ref('media', 'illustration-contact'),
           eyebrow: t('Contact', 'Contact'),
           title: contactLabel,
           text: t(
@@ -923,6 +1156,7 @@ export const PAGES: SeedDoc[] = [
       layout: [
         {
           blockType: 'hero',
+          image: ref('media', 'illustration-nous-soutenir'),
           eyebrow: t('Nous soutenir', 'Support us'),
           title: t('Faire un don', 'Make a donation'),
           text: t(
@@ -974,7 +1208,7 @@ export const PAGES: SeedDoc[] = [
           eyebrow: t('À propos', 'About us'),
           title: t('Fondation Stark Hold Solutions', 'Fondation Stark Hold Solutions'),
           text: vocation,
-          image: ref('media', 'hopital-3'),
+          image: ref('media', 'illustration-a-propos'),
         },
         {
           blockType: 'content',
@@ -1089,6 +1323,13 @@ export const PAGES: SeedDoc[] = [
             toPage(contactLabel, 'contact', 'outline'),
           ],
         },
+        // Juste sous l'ouverture : le visiteur voit tout de suite les dernières activités.
+        {
+          blockType: 'latestPosts',
+          eyebrow: t('Actualités', 'News'),
+          heading: t('À la une', 'Latest news'),
+          limit: 3,
+        },
         {
           blockType: 'keyFigures',
           eyebrow: t('Santé maternelle', 'Maternal health'),
@@ -1143,11 +1384,6 @@ export const PAGES: SeedDoc[] = [
           blockType: 'partners',
           eyebrow: t('Partenaires', 'Partners'),
           heading: t('Ils financent ou accueillent nos actions', 'They fund or host our work'),
-        },
-        {
-          blockType: 'latestPosts',
-          eyebrow: t('Actualités', 'News'),
-          limit: 3,
         },
         {
           blockType: 'cta',
@@ -1332,6 +1568,10 @@ export const SITE_SETTINGS = {
   contactPage: ref('pages', 'contact'),
   donatePage: ref('pages', 'nous-soutenir'),
   privacyPage: ref('pages', 'confidentialite'),
+  sectorsHeader: ref('media', 'illustration-secteurs'),
+  projectsHeader: ref('media', 'illustration-realisations'),
+  postsHeader: ref('media', 'illustration-actualites'),
+  productsHeader: ref('media', 'illustration-produits'),
   interventionZones: [
     'kwango',
     'kwilu',

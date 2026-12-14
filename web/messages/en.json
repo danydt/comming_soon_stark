@@ -118,7 +118,9 @@
     },
     "empty": "No news published yet.",
     "back": "All news",
-    "published": "Published on {date}"
+    "published": "Published on {date}",
+    "now": "Happening now",
+    "readMore": "Read more"
   },
   "team": {
     "initials": "Initials of {name}",

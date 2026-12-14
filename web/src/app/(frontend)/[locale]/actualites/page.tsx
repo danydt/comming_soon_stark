@@ -8,7 +8,7 @@ import { PageHeader } from '@/components/site/PageHeader'
 import { Container } from '@/components/site/primitives'
 import { SiteShell } from '@/components/site/SiteShell'
 import { getPathname } from '@/i18n/navigation'
-import { listPosts } from '@/lib/content'
+import { getSettings, listPosts } from '@/lib/content'
 import { initLocale, pageMetadata, staticAlternates } from '@/lib/page'
 
 type Props = {
@@ -47,10 +47,11 @@ export default async function PostsPage({ params, searchParams }: Props) {
     })
   const alternates = staticAlternates('/actualites')
 
+  const headerImage = (await getSettings(locale)).postsHeader
   return (
     <SiteShell locale={locale} alternates={alternates} currentPath={alternates[locale]}>
-      <PageHeader title={t('title')} intro={t('intro')} />
-      <Container className="py-12 sm:py-16">
+      <PageHeader title={t('title')} intro={t('intro')} image={headerImage} />
+      <Container className="py-16 sm:py-24">
         {docs.length ? (
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {docs.map((p) => (
